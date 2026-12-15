@@ -1,41 +1,107 @@
-import React from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import SatyaImg from "../../assets/Sungai.jpg";
+import { DOCUMENTATION_SUMMARY } from "../../data/classDocumentations";
+import AnimatedNumber from "../ui/AnimatedNumber";
+import { handleSpotlightMove } from "../../hooks/useScrollReveal";
 
 const About = () => {
   return (
-    <Container id="about" className="py-5">
-      <div
-        className="p-5 rounded-3"
-        style={{
-          background: "linear-gradient(45deg, #6A5ACD, #8A2BE2)",
-          color: "white",
-        }}
-        data-aos="fade-up"
-      >
-        <h1 className="text-center section-title text-white">ABOUT ME</h1>
-        <p className="text-center lead mx-auto" style={{ maxWidth: "800px" }}>
-          I am a Web Developer and Data Enthusiast with a passion for creating
-          efficient, user-friendly digital solutions. Known for my creativity,
-          responsibility, and ability to work quickly without compromising
-          quality, I thrive in dynamic environments where innovation meets
-          functionality.
-        </p>
-        <Row className="mt-5 text-center">
-          <Col xs={12} md={4} className="mb-4 mb-md-0">
-            <h2 className="display-4 fw-bold">20+</h2>
-            <h5>Projects Done</h5>
-          </Col>
-          <Col xs={12} md={4} className="mb-4 mb-md-0">
-            <h2 className="display-4 fw-bold">2</h2>
-            <h5>Years of Experience</h5>
-          </Col>
-          <Col xs={12} md={4}>
-            <h2 className="display-4 fw-bold">100+</h2>
-            <h5>Happy Clients</h5>
-          </Col>
-        </Row>
+    <section
+      id="about"
+      className="section section--elevated"
+      aria-labelledby="about-heading"
+    >
+      <div className="container">
+        <div className="section-head" data-reveal>
+          <h2 id="about-heading" className="section-head__title">
+            About Satya
+          </h2>
+          <p className="section-head__lead">
+            Bridging production software engineering, applied data analysis, and
+            hands-on institutional training across Indonesia.
+          </p>
+        </div>
+
+        <div className="about-split">
+          <figure
+            className="about-portrait spotlight-card"
+            data-reveal
+            style={{ "--stagger": 0 }}
+            onMouseMove={handleSpotlightMove}
+          >
+            <div className="about-portrait__frame">
+              <img
+                src={SatyaImg}
+                width="1080"
+                height="1080"
+                loading="lazy"
+                alt="Portrait of Satya Tegar Kusuma in Purworejo, Central Java"
+              />
+            </div>
+            <figcaption className="about-portrait__caption">
+              Satya Tegar Kusuma, Purworejo, Central Java
+            </figcaption>
+          </figure>
+
+          <div className="about-body" data-reveal style={{ "--stagger": 1 }}>
+            <p className="about-body__lead">
+              I am a Web Developer and Data Enthusiast focused on building
+              reliable digital systems and guiding engineering teams through
+              practical technical curricula.
+            </p>
+            <p className="about-body__text">
+              Known for disciplined execution, responsibility, and fast delivery
+              without compromising quality, I split my work between developing
+              web platforms and teaching data analytics, Python machine
+              learning, Rust, .NET, PostgreSQL, Oracle, SQL Server, and AI
+              prompt engineering for banking, ministry, and university cohorts.
+            </p>
+
+            <div className="about-figures" aria-label="Career record figures">
+              <div
+                className="about-figures__item spotlight-card"
+                onMouseMove={handleSpotlightMove}
+              >
+                <span className="about-figures__val">
+                  <AnimatedNumber value={20} suffix="+" />
+                </span>
+                <span className="about-figures__label">Projects Done</span>
+              </div>
+              <div
+                className="about-figures__item spotlight-card"
+                onMouseMove={handleSpotlightMove}
+              >
+                <span className="about-figures__val">
+                  <AnimatedNumber value={2} duration={500} />
+                </span>
+                <span className="about-figures__label">
+                  Years of Experience
+                </span>
+              </div>
+              <div
+                className="about-figures__item spotlight-card"
+                onMouseMove={handleSpotlightMove}
+              >
+                <span className="about-figures__val">
+                  <AnimatedNumber value={100} suffix="+" />
+                </span>
+                <span className="about-figures__label">Happy Clients</span>
+              </div>
+              <div
+                className="about-figures__item spotlight-card"
+                onMouseMove={handleSpotlightMove}
+              >
+                <span className="about-figures__val">
+                  <AnimatedNumber value={DOCUMENTATION_SUMMARY.totalSessions} />
+                </span>
+                <span className="about-figures__label">
+                  Classes Taught (2025)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </Container>
+    </section>
   );
 };
 

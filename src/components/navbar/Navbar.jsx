@@ -1,33 +1,157 @@
-import React from "react";
-import { Navbar, Nav, Container } from "react-bootstrap";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
 import "./Navbar.css";
 
 const CustomNavbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef(null);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY || 0;
+      setScrolled(y > 20);
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.setProperty(
+          "--scroll-progress",
+          ratio.toFixed(4),
+        );
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const handleNavClick = () => {
+    setMenuOpen(false);
+  };
+
   return (
-    <Navbar expand="md" className="navbar-custom sticky-top">
-      <Container>
-        <Navbar.Brand href="/" className="navbar-brand-custom">
-          SATYA
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
-            <Nav.Link href="#home" className="nav-link-custom">
-              Home
-            </Nav.Link>
-            <Nav.Link href="#about" className="nav-link-custom">
-              About
-            </Nav.Link>
-            <Nav.Link href="#project" className="nav-link-custom">
-              Projects
-            </Nav.Link>
-            <Nav.Link href="#contact" className="nav-link-contact">
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header className={`masthead${scrolled ? " is-scrolled" : ""}`}>
+        <div className="container masthead__inner">
+          <a
+            href="/"
+            className="masthead__brand"
+            aria-label="Satya Tegar Kusuma, return to top"
+          >
+            <span className="masthead__mark" aria-hidden="true">
+              SK
+            </span>
+            <span>Satya Tegar Kusuma</span>
+            <span className="masthead__edition" aria-hidden="true">
+              2025
+            </span>
+          </a>
+
+          <button
+            type="button"
+            className="masthead__toggle"
+            aria-expanded={menuOpen}
+            aria-controls="basic-navbar-nav"
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? (
+              <X size={20} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+            )}
+          </button>
+
+          <nav
+            id="basic-navbar-nav"
+            aria-label="Primary navigation"
+            className={`masthead__nav${menuOpen ? " is-open" : ""}`}
+          >
+            <ul className="masthead__links">
+              <li>
+                <a
+                  href="#home"
+                  className="masthead__link"
+                  onClick={handleNavClick}
+                >
+                  Home
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#dokumentasi"
+                  className="masthead__link"
+                  onClick={handleNavClick}
+                >
+                  Class Archive
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#project"
+                  className="masthead__link"
+                  onClick={handleNavClick}
+                >
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#skill"
+                  className="masthead__link"
+                  onClick={handleNavClick}
+                >
+                  Stack
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#about"
+                  className="masthead__link"
+                  onClick={handleNavClick}
+                >
+                  About
+                </a>
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              className="masthead__cta"
+              onClick={handleNavClick}
+            >
               Contact Me
-            </Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+            </a>
+          </nav>
+        </div>
+        <div
+          ref={progressRef}
+          className="masthead__progress"
+          aria-hidden="true"
+        />
+      </header>
+    </>
   );
 };
 

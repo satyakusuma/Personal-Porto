@@ -1,68 +1,115 @@
-import React from "react";
-import { Container, Row, Col, Image } from "react-bootstrap";
-import SatyaImg from "../../assets/Sungai.jpg";
+import { Github, Instagram, Linkedin } from "lucide-react";
+import { DOCUMENTATION_SUMMARY } from "../../data/classDocumentations";
+import AnimatedNumber from "../ui/AnimatedNumber";
+import { handleSpotlightMove } from "../../hooks/useScrollReveal";
 import "./Content.css";
 
 const Content = () => {
   return (
-    <Container
-      fluid
-      className="content-section d-flex align-items-center"
-      id="home"
-    >
-      <Container>
-        <Row className="align-items-center">
-          <Col
-            xs={12}
-            md={6}
-            className="text-center text-md-start"
-            data-aos="fade-right"
-          >
-            <h1 className="display-3 fw-bold">Hello, I'm</h1>
-            <h2 className="display-2 fw-bold primary-color">
+    <section className="hero" id="home" aria-labelledby="hero-heading">
+      <div className="container">
+        <div className="hero__grid">
+          <div className="hero__copy">
+            <h1
+              id="hero-heading"
+              className="hero__title hero-anim"
+              style={{ "--stagger": 0 }}
+            >
               Satya Tegar Kusuma
-            </h2>
-            <p className="lead mt-3">
-              A passionate Web Developer and Data Enthusiast.
+            </h1>
+            <p className="hero__lead hero-anim" style={{ "--stagger": 1 }}>
+              Web developer, data analyst, and technical instructor for banking
+              and public institutions.
             </p>
-            <div className="social-icons mt-4 d-flex justify-content-center justify-content-md-start gap-4">
-              <a
-                href="https://www.instagram.com/satyakusuma01"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-instagram"></i>
+            <div className="hero__actions hero-anim" style={{ "--stagger": 2 }}>
+              <a href="#dokumentasi" className="btn btn--primary">
+                Explore class archive
               </a>
-              <a
-                href="https://www.linkedin.com/in/satya-tegar-kusuma-978b30233/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-linkedin"></i>
-              </a>
-              <a
-                href="https://github.com/satyakusuma"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-github"></i>
+              <a href="#contact" className="btn btn--quiet">
+                Get in touch
               </a>
             </div>
-          </Col>
+            <div className="hero__meta hero-anim" style={{ "--stagger": 3 }}>
+              <div className="hero__socials" aria-label="Social profiles">
+                <a
+                  href="https://www.instagram.com/satyakusuma01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="Instagram profile of Satya Tegar Kusuma"
+                >
+                  <Instagram size={20} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/satya-tegar-kusuma-978b30233/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="LinkedIn profile of Satya Tegar Kusuma"
+                >
+                  <Linkedin size={20} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/satyakusuma"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="GitHub profile of Satya Tegar Kusuma"
+                >
+                  <Github size={20} strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </div>
 
-          <Col
-            xs={12}
-            md={6}
-            className="d-flex justify-content-center align-items-center mt-5 mt-md-0"
-            data-aos="fade-left"
-          >
-            <div className="image-container">
-              <Image src={SatyaImg} alt="Satya Tegar Kusuma" fluid />
+              <dl className="hero__record" aria-label="2025 teaching record">
+                <div className="hero__record-item">
+                  <dt>Classes taught</dt>
+                  <dd>
+                    <AnimatedNumber value={DOCUMENTATION_SUMMARY.totalSessions} />
+                  </dd>
+                </div>
+                <div className="hero__record-item">
+                  <dt>Field photos</dt>
+                  <dd>
+                    <AnimatedNumber value={DOCUMENTATION_SUMMARY.totalPhotos} />
+                  </dd>
+                </div>
+                <div className="hero__record-item">
+                  <dt>Record year</dt>
+                  <dd>
+                    <AnimatedNumber value={2025} duration={650} />
+                  </dd>
+                </div>
+              </dl>
             </div>
-          </Col>
-        </Row>
-      </Container>
-    </Container>
+          </div>
+
+          <figure
+            className="hero__figure spotlight-card hero-anim"
+            style={{ "--stagger": 2 }}
+            onMouseMove={handleSpotlightMove}
+          >
+            <div className="hero__frame">
+              <img
+                src="/dokumentasi/03-2025-12-08-problem-solving-dengan-pendekatan-ana/01.jpg"
+                width="1400"
+                height="788"
+                {...{ fetchpriority: "high" }}
+                alt="Satya Tegar Kusuma presenting Problem Solving dengan Pendekatan Analisa Data at Bank Indonesia Kalimantan Utara"
+              />
+            </div>
+            <figcaption className="hero__caption">
+              <span>
+                Problem Solving dengan Pendekatan Analisa Data, Bank Indonesia
+                Kalimantan Utara
+              </span>
+              <time className="hero__caption-date" dateTime="2025-12-08">
+                8 Des 2025
+              </time>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   );
 };
 

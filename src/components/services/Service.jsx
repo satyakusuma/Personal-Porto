@@ -1,60 +1,77 @@
-import React from "react";
-import { Col, Container, Row } from "react-bootstrap";
-import WebImg from "../../assets/internet-website-click-icon-vector 1.png";
-import AnalImg from "../../assets/1042771 1.png";
-import TesImg from "../../assets/images 1.png";
+import { BarChart3, Globe, Presentation, ShieldCheck } from "lucide-react";
 
-const ServiceCard = ({ img, title, text }) => (
-  <Col xs={12} md={4} className="d-flex justify-content-center mb-4">
-    <div
-      className="card border-0 text-center p-4 h-100"
-      style={{
-        boxShadow: "0 10px 25px rgba(0, 0, 0, 0.08)",
-        transition: "transform 0.3s ease",
-      }}
-      onMouseOver={(e) =>
-        (e.currentTarget.style.transform = "translateY(-10px)")
-      }
-      onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-    >
-      <img
-        className="card-img-top mx-auto"
-        src={img}
-        alt={title}
-        style={{ width: "80px", height: "80px" }}
-      />
-      <div className="card-body">
-        <h5 className="card-title fw-bold">{title}</h5>
-        <p className="card-text">{text}</p>
-      </div>
-    </div>
-  </Col>
-);
+const SERVICES = [
+  {
+    num: "01",
+    title: "Web Development",
+    icon: Globe,
+    text: "Build responsive, maintainable web applications from front-end interfaces to back-end APIs and database schemas.",
+  },
+  {
+    num: "02",
+    title: "Data Analysis",
+    icon: BarChart3,
+    text: "Structure, analyze, and predict operational data using Python, Excel, SQL, and Power BI dashboards.",
+  },
+  {
+    num: "03",
+    title: "Application Testing",
+    icon: ShieldCheck,
+    text: "Verify application stability, data accuracy, and performance before release to minimize operational risk.",
+  },
+  {
+    num: "04",
+    title: "Corporate Technical Training",
+    icon: Presentation,
+    text: "Lead hands-on workshops and BNSP certification tracks in AI prompt engineering, Python ML, Power BI, SQL, and web stacks.",
+  },
+];
 
 const Service = () => {
   return (
-    <Container id="service" className="py-5">
-      <div data-aos="fade-up">
-        <h1 className="section-title">SERVICES</h1>
-        <Row className="mt-4 justify-content-center">
-          <ServiceCard
-            img={WebImg}
-            title="Web Development"
-            text="Enhance your business branding with a responsive website, from front-end to back-end."
-          />
-          <ServiceCard
-            img={AnalImg}
-            title="Data Analysis"
-            text="Optimize and predict your data with machine learning to boost productivity."
-          />
-          <ServiceCard
-            img={TesImg}
-            title="Application Testing"
-            text="Ensure your application is bug-free and performs optimally to minimize risks."
-          />
-        </Row>
+    <section
+      id="service"
+      className="section"
+      aria-labelledby="service-heading"
+    >
+      <div className="container">
+        <div className="section-head" data-reveal>
+          <h2 id="service-heading" className="section-head__title">
+            Practice and services
+          </h2>
+          <p className="section-head__lead">
+            Four focused engagements covering software delivery, analytics
+            systems, quality verification, and institutional instruction.
+          </p>
+        </div>
+
+        <div className="service-rows">
+          {SERVICES.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.num}
+                className="service-row"
+                data-reveal
+                style={{ "--stagger": idx }}
+              >
+                <span className="service-row__num">{item.num}</span>
+                <div className="service-row__title-wrap">
+                  <Icon
+                    size={20}
+                    strokeWidth={1.75}
+                    className="service-row__icon"
+                    aria-hidden="true"
+                  />
+                  <h3 className="service-row__title">{item.title}</h3>
+                </div>
+                <p className="service-row__desc">{item.text}</p>
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </Container>
+    </section>
   );
 };
 
