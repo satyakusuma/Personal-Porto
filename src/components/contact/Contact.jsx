@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Check, Copy, Mail, MapPin, Phone } from "lucide-react";
 import emailjs from "emailjs-com";
 
 const Contact = () => {
@@ -10,11 +10,22 @@ const Contact = () => {
   });
   const [status, setStatus] = useState({ type: "idle", text: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [copiedField, setCopiedField] = useState("");
 
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "";
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "";
   const userId = import.meta.env.VITE_EMAILJS_USER_ID || "";
   const isEmailConfigured = Boolean(serviceId && templateId && userId);
+
+  const handleCopy = (label, value) => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(value).then(() => {
+      setCopiedField(label);
+      window.setTimeout(() => {
+        setCopiedField((prev) => (prev === label ? "" : prev));
+      }, 1800);
+    });
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -87,34 +98,78 @@ const Contact = () => {
         </div>
 
         <div className="contact-grid">
-          <div className="contact-channels" data-reveal style={{ "--stagger": 0 }}>
-            <dl className="channel-list">
-              <div className="channel-list__row">
-                <dt>
-                  <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>Phone</span>
-                </dt>
-                <dd className="channel-list__mono">
-                  <a href="tel:+6282241065326">+62 822-4106-5326</a>
-                </dd>
+          <div className="contact-channels">
+            <dl className="channel-list" data-reveal="left">
+              <div className="channel-card">
+                <div className="channel-card__meta">
+                  <dt>
+                    <Phone size={15} strokeWidth={1.75} aria-hidden="true" />
+                    <span>Phone &amp; WhatsApp</span>
+                  </dt>
+                  <dd className="channel-list__mono">
+                    <a href="tel:+6282241065326">+62 822-4106-5326</a>
+                  </dd>
+                </div>
+                <button
+                  type="button"
+                  className="copy-chip"
+                  onClick={() => handleCopy("phone", "+6282241065326")}
+                  aria-label="Copy phone number"
+                >
+                  {copiedField === "phone" ? (
+                    <>
+                      <Check size={14} strokeWidth={2} aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} strokeWidth={1.75} aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <div className="channel-list__row">
-                <dt>
-                  <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>Email</span>
-                </dt>
-                <dd>
-                  <a href="mailto:satyategar25@gmail.com">
-                    satyategar25@gmail.com
-                  </a>
-                </dd>
+
+              <div className="channel-card">
+                <div className="channel-card__meta">
+                  <dt>
+                    <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
+                    <span>Email</span>
+                  </dt>
+                  <dd>
+                    <a href="mailto:satyategar25@gmail.com">
+                      satyategar25@gmail.com
+                    </a>
+                  </dd>
+                </div>
+                <button
+                  type="button"
+                  className="copy-chip"
+                  onClick={() => handleCopy("email", "satyategar25@gmail.com")}
+                  aria-label="Copy email address"
+                >
+                  {copiedField === "email" ? (
+                    <>
+                      <Check size={14} strokeWidth={2} aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} strokeWidth={1.75} aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <div className="channel-list__row">
-                <dt>
-                  <MapPin size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>Base</span>
-                </dt>
-                <dd>Purworejo, Central Java</dd>
+
+              <div className="channel-card">
+                <div className="channel-card__meta">
+                  <dt>
+                    <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
+                    <span>Base</span>
+                  </dt>
+                  <dd>Purworejo, Central Java</dd>
+                </div>
               </div>
             </dl>
 
@@ -130,8 +185,7 @@ const Contact = () => {
 
           <form
             className="contact-form"
-            data-reveal
-            style={{ "--stagger": 1 }}
+            data-reveal="right"
             onSubmit={handleSubmit}
             data-endpoint={isEmailConfigured ? "emailjs" : ""}
             noValidate

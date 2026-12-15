@@ -19,11 +19,10 @@ import {
 } from "../../data/classDocumentations";
 import { handleSpotlightMove } from "../../hooks/useScrollReveal";
 
-const HIGHLIGHT_SPECS = [
-  { role: "excel", photoIdx: 0, wide: true },
-  { role: "ai", photoIdx: 0, wide: false },
-  { role: "sql", photoIdx: 0, wide: false },
-  { role: "hero", photoIdx: 1, wide: true },
+const BENTO_ROLES = [
+  { role: "excel", photoIdx: 0 },
+  { role: "ai", photoIdx: 0 },
+  { role: "sql", photoIdx: 0 },
 ];
 
 const TOPIC_LABELS = {
@@ -36,11 +35,14 @@ const TOPIC_LABELS = {
   "IT Service Management": "IT Service",
 };
 
+const INITIAL_GALLERY_COUNT = 9;
+
 const getSessionLogo = (session) => {
   const t = session.title.toLowerCase();
   if (t.includes("power bi")) return "/logos/powerbi.svg";
   if (t.includes("excel")) return "/logos/excel.svg";
-  if (t.includes("prompt") || t.includes("ai tools")) return "/logos/promptai.svg";
+  if (t.includes("prompt") || t.includes("ai tools"))
+    return "/logos/promptai.svg";
   if (t.includes("pembelajaran mesin")) return "/logos/scikit.svg";
   if (t.includes("python")) return "/logos/python.svg";
   if (t.includes("postgresql")) return "/logos/postgresql.svg";
@@ -57,6 +59,8 @@ const Documentation = () => {
   const [selectedTopic, setSelectedTopic] = useState("All");
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState("gallery");
+  const [showAll, setShowAll] = useState(false);
+  const [previewIndices, setPreviewIndices] = useState({});
   const [activeLightbox, setActiveLightbox] = useState(null);
 
   const deferredQuery = useDeferredValue(query);
@@ -64,14 +68,14 @@ const Documentation = () => {
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
 
-  const highlights = useMemo(() => {
-    return HIGHLIGHT_SPECS.map((spec) => {
+  const bentoItems = useMemo(() => {
+    return BENTO_ROLES.map((spec) => {
       const session = CLASS_DOCUMENTATIONS.find(
         (item) => item.featuredRole === spec.role,
       );
       if (!session || !session.photos.length) return null;
       const photo = session.photos[spec.photoIdx] || session.photos[0];
-      return { session, photo, photoIdx: spec.photoIdx, wide: spec.wide };
+      return { session, photo, photoIdx: spec.photoIdx };
     }).filter(Boolean);
   }, []);
 
@@ -98,6 +102,14 @@ const Documentation = () => {
       );
     });
   }, [selectedTopic, deferredQuery]);
+
+  const isFiltered =
+    selectedTopic !== "All" || deferredQuery.trim().length > 0;
+
+  const visibleGallerySessions = useMemo(() => {
+    if (isFiltered || showAll) return filteredSessions;
+    return filteredSessions.slice(0, INITIAL_GALLERY_COUNT);
+  }, [filteredSessions, isFiltered, showAll]);
 
   const filteredPhotoCount = useMemo(
     () =>
@@ -180,6 +192,9 @@ const Documentation = () => {
     ? activeLightbox.session.photos[activeLightbox.photoIndex]
     : null;
 
+  const leadBento = bentoItems[0];
+  const stackBento = bentoItems.slice(1, 3);
+
   return (
     <section
       className="section"
@@ -187,7 +202,7 @@ const Documentation = () => {
       aria-labelledby="dokumentasi-heading"
     >
       <div className="container">
-        <div className="section-head" data-reveal>
+        <div className="section-head section-head--split-rule" data-reveal>
           <h2 id="dokumentasi-heading" className="section-head__title">
             Class documentation archive
           </h2>
@@ -197,100 +212,106 @@ const Documentation = () => {
           </p>
         </div>
 
-        {/* Asymmetric Documentary Highlights */}
-        <div className="doc-highlights">
-          {highlights.slice(0, 2).map((item, idx) => (
+        {/* Asymmetric 3-Plate Bento Showcase (1 Tall Lead + 2 Stacked) */}
+        {leadBento && (
+          <div className="doc-bento">
             <figure
-              key={item.session.id}
-              className="doc-plate spotlight-card"
-              data-reveal
-              style={{ "--stagger": idx }}
+              className="doc-plate doc-plate--lead spotlight-card"
+              data-reveal="left"
               onMouseMove={handleSpotlightMove}
             >
               <button
                 type="button"
                 className="doc-plate__trigger"
                 onClick={(e) =>
-                  openLightbox(item.session, item.photoIdx, e.currentTarget)
+                  openLightbox(
+                    leadBento.session,
+                    leadBento.photoIdx,
+                    e.currentTarget,
+                  )
                 }
-                aria-label={`Open ${item.session.photos.length} photos from ${item.session.title} at ${item.session.institution}`}
+                aria-label={`Open ${leadBento.session.photos.length} photos from ${leadBento.session.title} at ${leadBento.session.institution}`}
               >
                 <img
-                  src={item.photo.src}
-                  width={item.photo.width}
-                  height={item.photo.height}
+                  src={leadBento.photo.src}
+                  width={leadBento.photo.width}
+                  height={leadBento.photo.height}
                   loading="lazy"
-                  alt={item.photo.alt}
-                  className={`doc-plate__img${item.wide ? "" : " doc-plate__img--tall"}`}
+                  alt={leadBento.photo.alt}
+                  className="doc-plate__img"
                 />
               </button>
               <figcaption className="doc-plate__caption">
                 <span className="doc-plate__meta">
-                  <span className="doc-plate__title">{item.session.title}</span>
+                  <span className="doc-plate__title">
+                    {leadBento.session.title}
+                  </span>
                   <span className="doc-plate__inst">
-                    {item.session.institution}, {item.session.dateDisplay}
+                    {leadBento.session.institution},{" "}
+                    {leadBento.session.dateDisplay}
                   </span>
                 </span>
                 <span className="doc-plate__count">
-                  {item.session.photos.length} photos
+                  {leadBento.session.photos.length} photos
                 </span>
               </figcaption>
             </figure>
-          ))}
-        </div>
 
-        <div className="doc-highlights__secondary">
-          {highlights.slice(2, 4).map((item, idx) => (
-            <figure
-              key={item.session.id}
-              className="doc-plate spotlight-card"
-              data-reveal
-              style={{ "--stagger": idx }}
-              onMouseMove={handleSpotlightMove}
-            >
-              <button
-                type="button"
-                className="doc-plate__trigger"
-                onClick={(e) =>
-                  openLightbox(item.session, item.photoIdx, e.currentTarget)
-                }
-                aria-label={`Open ${item.session.photos.length} photos from ${item.session.title} at ${item.session.institution}`}
-              >
-                <img
-                  src={item.photo.src}
-                  width={item.photo.width}
-                  height={item.photo.height}
-                  loading="lazy"
-                  alt={item.photo.alt}
-                  className={`doc-plate__img${item.wide ? "" : " doc-plate__img--tall"}`}
-                />
-              </button>
-              <figcaption className="doc-plate__caption">
-                <span className="doc-plate__meta">
-                  <span className="doc-plate__title">{item.session.title}</span>
-                  <span className="doc-plate__inst">
-                    {item.session.institution}, {item.session.dateDisplay}
-                  </span>
-                </span>
-                <span className="doc-plate__count">
-                  {item.session.photos.length} photos
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+            <div className="doc-bento__stack">
+              {stackBento.map((item, idx) => (
+                <figure
+                  key={item.session.id}
+                  className="doc-plate spotlight-card"
+                  data-reveal="right"
+                  style={{ "--stagger": idx }}
+                  onMouseMove={handleSpotlightMove}
+                >
+                  <button
+                    type="button"
+                    className="doc-plate__trigger"
+                    onClick={(e) =>
+                      openLightbox(item.session, item.photoIdx, e.currentTarget)
+                    }
+                    aria-label={`Open ${item.session.photos.length} photos from ${item.session.title} at ${item.session.institution}`}
+                  >
+                    <img
+                      src={item.photo.src}
+                      width={item.photo.width}
+                      height={item.photo.height}
+                      loading="lazy"
+                      alt={item.photo.alt}
+                      className="doc-plate__img"
+                    />
+                  </button>
+                  <figcaption className="doc-plate__caption">
+                    <span className="doc-plate__meta">
+                      <span className="doc-plate__title">
+                        {item.session.title}
+                      </span>
+                      <span className="doc-plate__inst">
+                        {item.session.institution}, {item.session.dateDisplay}
+                      </span>
+                    </span>
+                    <span className="doc-plate__count">
+                      {item.session.photos.length} photos
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
 
-        {/* Complete 2025 Institutional Training Ledger & Gallery */}
-        <div className="ledger-sheet" data-reveal>
+        {/* Filterable 2025 Institutional Training Explorer */}
+        <div className="ledger-sheet" data-reveal="scale">
           <div className="ledger-bar">
             <div className="ledger-bar__intro">
               <h3 className="ledger-bar__title">
                 2025 institutional training ledger
               </h3>
               <p className="ledger-bar__sub">
-                Browse all classroom photographs directly below, switch to table
-                view with inline thumbnails, or click any frame to inspect full
-                resolution.
+                Hover thumbnails to preview frames inline, filter by curriculum
+                track, or click any photograph for full-screen view.
               </p>
             </div>
 
@@ -380,106 +401,144 @@ const Documentation = () => {
               </button>
             </div>
           ) : viewMode === "gallery" ? (
-            <div
-              key={`gallery-${selectedTopic}`}
-              className="contact-sheet"
-            >
-              {filteredSessions.map((session, idx) => {
-                const cover = session.photos[0];
-                return (
-                  <article
-                    key={session.id}
-                    className="sheet-item spotlight-card"
-                    onMouseMove={handleSpotlightMove}
-                  >
-                    {cover ? (
-                      <>
-                        <button
-                          type="button"
-                          className="sheet-item__btn"
-                          onClick={(e) =>
-                            openLightbox(session, 0, e.currentTarget)
-                          }
-                          aria-label={`Open gallery for ${session.title} at ${session.institution}`}
-                        >
-                          <img
-                            src={cover.src}
-                            width={cover.width}
-                            height={cover.height}
-                            loading={idx < 6 ? "eager" : "lazy"}
-                            alt={cover.alt}
-                            className="sheet-item__img"
-                          />
-                        </button>
-                        {session.photos.length > 1 && (
-                          <div
-                            className="sheet-item__strip"
-                            aria-label={`Additional photos for ${session.title}`}
-                          >
-                            {session.photos.map((photo, pIdx) => (
-                              <button
-                                key={photo.src}
-                                type="button"
-                                className="sheet-item__mini"
-                                onClick={(e) =>
-                                  openLightbox(session, pIdx, e.currentTarget)
-                                }
-                                aria-label={`Open photo ${pIdx + 1} of ${session.photos.length} for ${session.title}`}
-                              >
-                                <img
-                                  src={photo.src}
-                                  width={photo.width}
-                                  height={photo.height}
-                                  loading="lazy"
-                                  alt=""
-                                />
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <div className="sheet-item__record-only">
-                        Session record (no photos uploaded)
-                      </div>
-                    )}
+            <>
+              <div
+                key={`gallery-${selectedTopic}`}
+                className="contact-sheet"
+              >
+                {visibleGallerySessions.map((session, idx) => {
+                  const activeIdx = previewIndices[session.id] || 0;
+                  const cover =
+                    session.photos[activeIdx] || session.photos[0];
+                  const logo = getSessionLogo(session);
 
-                    <div className="sheet-item__body">
-                      <h4 className="sheet-item__title">{session.title}</h4>
-                      <p className="sheet-item__inst">{session.institution}</p>
-                      {(() => {
-                        const logo = getSessionLogo(session);
-                        return (
-                          <span className="doc-tech-tag">
-                            {logo && (
-                              <img
-                                src={logo}
-                                width="15"
-                                height="15"
-                                loading="lazy"
-                                alt=""
-                                className="doc-tech-tag__logo"
-                              />
-                            )}
-                            <span>{session.topic}</span>
-                          </span>
-                        );
-                      })()}
-                      <div className="sheet-item__foot">
-                        <time dateTime={session.isoDate}>
-                          {session.dateDisplay}
-                        </time>
-                        <span className="sheet-item__photos">
-                          {session.photos.length > 0
-                            ? `${session.photos.length} ${session.photos.length === 1 ? "photo" : "photos"}`
-                            : "Record only"}
+                  return (
+                    <article
+                      key={session.id}
+                      className="sheet-item spotlight-card"
+                      onMouseMove={handleSpotlightMove}
+                    >
+                      {cover ? (
+                        <>
+                          <button
+                            type="button"
+                            className="sheet-item__btn"
+                            onClick={(e) =>
+                              openLightbox(session, activeIdx, e.currentTarget)
+                            }
+                            aria-label={`Open gallery for ${session.title} at ${session.institution}`}
+                          >
+                            <img
+                              key={cover.src}
+                              src={cover.src}
+                              width={cover.width}
+                              height={cover.height}
+                              loading={idx < 6 ? "eager" : "lazy"}
+                              alt={cover.alt}
+                              className="sheet-item__img"
+                            />
+                          </button>
+                          {session.photos.length > 1 && (
+                            <div
+                              className="sheet-item__strip"
+                              aria-label={`Preview photos for ${session.title}`}
+                            >
+                              {session.photos.map((photo, pIdx) => (
+                                <button
+                                  key={photo.src}
+                                  type="button"
+                                  className="sheet-item__mini"
+                                  aria-current={
+                                    pIdx === activeIdx ? "true" : undefined
+                                  }
+                                  onMouseEnter={() =>
+                                    setPreviewIndices((prev) => ({
+                                      ...prev,
+                                      [session.id]: pIdx,
+                                    }))
+                                  }
+                                  onFocus={() =>
+                                    setPreviewIndices((prev) => ({
+                                      ...prev,
+                                      [session.id]: pIdx,
+                                    }))
+                                  }
+                                  onClick={(e) =>
+                                    openLightbox(session, pIdx, e.currentTarget)
+                                  }
+                                  aria-label={`Open photo ${pIdx + 1} of ${session.photos.length} for ${session.title}`}
+                                >
+                                  <img
+                                    src={photo.src}
+                                    width={photo.width}
+                                    height={photo.height}
+                                    loading="lazy"
+                                    alt=""
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="sheet-item__record-only">
+                          Session record (no photos uploaded)
+                        </div>
+                      )}
+
+                      <div className="sheet-item__body">
+                        <h4 className="sheet-item__title">{session.title}</h4>
+                        <p className="sheet-item__inst">
+                          {session.institution}
+                        </p>
+                        <span className="doc-tech-tag">
+                          {logo && (
+                            <img
+                              src={logo}
+                              width="15"
+                              height="15"
+                              loading="lazy"
+                              alt=""
+                              className="doc-tech-tag__logo"
+                            />
+                          )}
+                          <span>{session.topic}</span>
                         </span>
+                        <div className="sheet-item__foot">
+                          <time dateTime={session.isoDate}>
+                            {session.dateDisplay}
+                          </time>
+                          <span className="sheet-item__photos">
+                            {session.photos.length > 0
+                              ? `${session.photos.length} ${
+                                  session.photos.length === 1
+                                    ? "photo"
+                                    : "photos"
+                                }`
+                              : "Record only"}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {!isFiltered &&
+                filteredSessions.length > INITIAL_GALLERY_COUNT && (
+                  <div className="archive-more">
+                    <button
+                      type="button"
+                      className="btn btn--quiet"
+                      onClick={() => setShowAll((prev) => !prev)}
+                    >
+                      {showAll
+                        ? `Show featured ${INITIAL_GALLERY_COUNT} classes`
+                        : `Show all ${filteredSessions.length} classes (${filteredPhotoCount} photos)`}
+                    </button>
+                  </div>
+                )}
+            </>
           ) : (
             <div
               key={`ledger-${selectedTopic}`}
@@ -580,7 +639,9 @@ const Documentation = () => {
             <span>
               Showing{" "}
               <strong className="ledger-foot__count">
-                {filteredSessions.length}
+                {viewMode === "gallery"
+                  ? visibleGallerySessions.length
+                  : filteredSessions.length}
               </strong>{" "}
               of{" "}
               <strong className="ledger-foot__count">

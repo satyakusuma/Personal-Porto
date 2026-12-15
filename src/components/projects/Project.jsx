@@ -2,7 +2,11 @@ import { useState } from "react";
 import SIMSImg from "../../assets/SIMS 2.png";
 import PORTOImg from "../../assets/porto.png";
 import PROJECTImg from "../../assets/project.png";
-import { handleSpotlightMove } from "../../hooks/useScrollReveal";
+import {
+  handleSpotlightMove,
+  handleStageLeave,
+  handleStageTilt,
+} from "../../hooks/useScrollReveal";
 
 const PROJECTS = [
   {
@@ -24,8 +28,8 @@ const PROJECTS = [
       "Centralized Redux state management synchronized with RESTful endpoints",
     ],
     img: SIMSImg,
-    width: 1200,
-    height: 750,
+    width: 277,
+    height: 172,
     alt: "SIMS PPOB digital payment and balance management interface",
   },
   {
@@ -47,8 +51,8 @@ const PROJECTS = [
       "Role-based super admin workspace for visitor profiles and feedback tracking",
     ],
     img: PROJECTImg,
-    width: 1919,
-    height: 965,
+    width: 1883,
+    height: 950,
     alt: "BI WISE E-Library Platform interface with Power BI visitor analytics",
   },
   {
@@ -70,8 +74,8 @@ const PROJECTS = [
       "Dark obsidian OKLCH design system with zero third-party UI framework bloat",
     ],
     img: PORTOImg,
-    width: 1366,
-    height: 900,
+    width: 1343,
+    height: 922,
     alt: "Previous edition of Satya Tegar Kusuma personal portfolio website",
   },
 ];
@@ -107,11 +111,12 @@ const Project = () => {
           </p>
         </div>
 
-        <div className="project-split" data-reveal>
+        <div className="project-split">
           <div
             className="project-list"
             role="tablist"
             aria-label="Select a software project to preview"
+            data-reveal="left"
           >
             {PROJECTS.map((item, idx) => {
               const isSelected = idx === selectedIndex;
@@ -143,11 +148,12 @@ const Project = () => {
 
           <div
             key={activeProject.id}
-            className="project-preview spotlight-card"
+            className="project-preview spotlight-card tilt-stage"
             role="tabpanel"
             id={`panel-${activeProject.id}`}
             aria-labelledby={`tab-${activeProject.id}`}
-            onMouseMove={handleSpotlightMove}
+            onMouseMove={handleStageTilt}
+            onMouseLeave={handleStageLeave}
           >
             <div className="project-preview__top">
               <h3 className="project-preview__name">{activeProject.title}</h3>

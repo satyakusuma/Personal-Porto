@@ -24,8 +24,7 @@ const About = () => {
         <div className="about-split">
           <figure
             className="about-portrait spotlight-card"
-            data-reveal
-            style={{ "--stagger": 0 }}
+            data-reveal="left"
             onMouseMove={handleSpotlightMove}
           >
             <div className="about-portrait__frame">
@@ -42,7 +41,7 @@ const About = () => {
             </figcaption>
           </figure>
 
-          <div className="about-body" data-reveal style={{ "--stagger": 1 }}>
+          <div className="about-body" data-reveal="right">
             <p className="about-body__lead">
               I am a Web Developer and Data Enthusiast focused on building
               reliable digital systems and guiding engineering teams through
@@ -57,19 +56,13 @@ const About = () => {
             </p>
 
             <div className="about-figures" aria-label="Career record figures">
-              <div
-                className="about-figures__item spotlight-card"
-                onMouseMove={handleSpotlightMove}
-              >
+              <div className="about-figures__item">
                 <span className="about-figures__val">
                   <AnimatedNumber value={20} suffix="+" />
                 </span>
                 <span className="about-figures__label">Projects Done</span>
               </div>
-              <div
-                className="about-figures__item spotlight-card"
-                onMouseMove={handleSpotlightMove}
-              >
+              <div className="about-figures__item">
                 <span className="about-figures__val">
                   <AnimatedNumber value={2} duration={500} />
                 </span>
@@ -77,19 +70,13 @@ const About = () => {
                   Years of Experience
                 </span>
               </div>
-              <div
-                className="about-figures__item spotlight-card"
-                onMouseMove={handleSpotlightMove}
-              >
+              <div className="about-figures__item">
                 <span className="about-figures__val">
                   <AnimatedNumber value={100} suffix="+" />
                 </span>
                 <span className="about-figures__label">Happy Clients</span>
               </div>
-              <div
-                className="about-figures__item spotlight-card"
-                onMouseMove={handleSpotlightMove}
-              >
+              <div className="about-figures__item">
                 <span className="about-figures__val">
                   <AnimatedNumber value={DOCUMENTATION_SUMMARY.totalSessions} />
                 </span>

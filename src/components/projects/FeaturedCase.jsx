@@ -1,5 +1,9 @@
 import BIWiseImg from "../../assets/project.png";
-import { handleSpotlightMove } from "../../hooks/useScrollReveal";
+import {
+  handleSpotlightMove,
+  handleStageLeave,
+  handleStageTilt,
+} from "../../hooks/useScrollReveal";
 
 const FeaturedCase = () => {
   return (
@@ -20,16 +24,17 @@ const FeaturedCase = () => {
 
         <div className="case-grid">
           <figure
-            className="case-visual spotlight-card"
-            data-reveal
+            className="case-visual spotlight-card tilt-stage"
+            data-reveal="left"
             style={{ "--stagger": 0 }}
-            onMouseMove={handleSpotlightMove}
+            onMouseMove={handleStageTilt}
+            onMouseLeave={handleStageLeave}
           >
             <div className="case-visual__frame">
               <img
                 src={BIWiseImg}
-                width="1919"
-                height="965"
+                width="1883"
+                height="950"
                 loading="lazy"
                 alt="BI WISE E-Library Platform dashboard displaying daily, monthly, and yearly visitor analytics in Power BI"
               />
@@ -42,15 +47,17 @@ const FeaturedCase = () => {
 
           <div
             className="sheet spotlight-card"
-            data-reveal
+            data-reveal="right"
             style={{ "--stagger": 1 }}
             onMouseMove={handleSpotlightMove}
           >
-            <h3 className="case-sheet__title">System record</h3>
-            <p className="case-sheet__summary">
-              Built to unify visitor logging, library circulation records, and
-              decision-ready Power BI visualizations in one browser workspace.
-            </p>
+            <div>
+              <h3 className="case-sheet__title">System record</h3>
+              <p className="case-sheet__summary">
+                Built to unify visitor logging, library circulation records, and
+                decision-ready Power BI visualizations in one browser workspace.
+              </p>
+            </div>
             <dl className="spec-list">
               <div className="spec-list__row">
                 <dt>Platform</dt>

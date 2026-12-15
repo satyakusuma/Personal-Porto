@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import "./Navbar.css";
 
+const NAV_SECTIONS = ["home", "dokumentasi", "project", "skill", "about", "contact"];
+
 const CustomNavbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("home");
   const progressRef = useRef(null);
 
   useEffect(() => {
@@ -13,7 +16,7 @@ const CustomNavbar = () => {
     const updateScroll = () => {
       rafId = 0;
       const y = window.scrollY || 0;
-      setScrolled(y > 20);
+      setScrolled(y > 24);
       const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
       const ratio = maxScroll > 0 ? Math.min(Math.max(y / maxScroll, 0), 1) : 0;
@@ -23,6 +26,18 @@ const CustomNavbar = () => {
           ratio.toFixed(4),
         );
       }
+
+      let current = "home";
+      for (const id of NAV_SECTIONS) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= 180) {
+            current = id;
+          }
+        }
+      }
+      setActiveId(current);
     };
 
     const onScroll = () => {
@@ -93,7 +108,7 @@ const CustomNavbar = () => {
               <li>
                 <a
                   href="#home"
-                  className="masthead__link"
+                  className={`masthead__link${activeId === "home" ? " is-active" : ""}`}
                   onClick={handleNavClick}
                 >
                   Home
@@ -102,7 +117,7 @@ const CustomNavbar = () => {
               <li>
                 <a
                   href="#dokumentasi"
-                  className="masthead__link"
+                  className={`masthead__link${activeId === "dokumentasi" ? " is-active" : ""}`}
                   onClick={handleNavClick}
                 >
                   Class Archive
@@ -111,7 +126,7 @@ const CustomNavbar = () => {
               <li>
                 <a
                   href="#project"
-                  className="masthead__link"
+                  className={`masthead__link${activeId === "project" ? " is-active" : ""}`}
                   onClick={handleNavClick}
                 >
                   Projects
@@ -120,7 +135,7 @@ const CustomNavbar = () => {
               <li>
                 <a
                   href="#skill"
-                  className="masthead__link"
+                  className={`masthead__link${activeId === "skill" ? " is-active" : ""}`}
                   onClick={handleNavClick}
                 >
                   Stack
@@ -129,7 +144,7 @@ const CustomNavbar = () => {
               <li>
                 <a
                   href="#about"
-                  className="masthead__link"
+                  className={`masthead__link${activeId === "about" ? " is-active" : ""}`}
                   onClick={handleNavClick}
                 >
                   About
