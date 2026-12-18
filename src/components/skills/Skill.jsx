@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { handleSpotlightMove } from "../../hooks/useScrollReveal";
 
 const ALL_STACK = [
   {
@@ -137,7 +136,7 @@ const Skill = () => {
           <p className="section-head__lead">
             Production languages, enterprise databases, web frameworks, and AI
             analytics tools applied across software builds and 2025 training
-            cohorts.
+            cohorts
           </p>
         </div>
 
@@ -164,16 +163,12 @@ const Skill = () => {
 
         <div key={activeGroup} className="stack-grid">
           {filteredItems.map((item) => (
-            <div
-              key={item.name}
-              className="stack-card spotlight-card"
-              onMouseMove={handleSpotlightMove}
-            >
+            <div key={item.name} className="stack-card">
               <span className="stack-card__logo-wrap" aria-hidden="true">
                 <img
                   src={item.logo}
-                  width="28"
-                  height="28"
+                  width="24"
+                  height="24"
                   loading="lazy"
                   alt=""
                   className="stack-card__logo"

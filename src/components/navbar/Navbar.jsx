@@ -93,9 +93,9 @@ const CustomNavbar = () => {
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             {menuOpen ? (
-              <X size={20} strokeWidth={1.75} aria-hidden="true" />
+              <X size={18} strokeWidth={1.5} aria-hidden="true" />
             ) : (
-              <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+              <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
             )}
           </button>
 

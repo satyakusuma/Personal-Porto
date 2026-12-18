@@ -5,35 +5,25 @@ import {
   DOCUMENTATION_SUMMARY,
 } from "../../data/classDocumentations";
 import AnimatedNumber from "../ui/AnimatedNumber";
-import {
-  handleStageLeave,
-  handleStageTilt,
-} from "../../hooks/useScrollReveal";
 import "./Content.css";
 
 const REEL_ROLES = ["hero", "excel", "ai", "sql"];
 
 const INSTITUTIONS_2025 = [
   "Bank Indonesia Pusat",
-  "Bank Indonesia Kalimantan Utara",
+  "Bank Indonesia Kaltara",
   "Bank Indonesia Solo",
   "Bank Indonesia Lampung",
-  "Bank Indonesia Semarang",
-  "Bank Indonesia Bangka Belitung",
   "Kementerian Kominfo",
   "Kementerian Lingkungan Hidup",
   "PT Finnet Indonesia",
-  "BPD Daerah Istimewa Yogyakarta",
+  "BPD DIY",
   "BPD Jawa Tengah",
   "BPD Kaltim & Kaltara",
-  "BPD Sulawesi Selatan & Barat",
-  "BPD Lampung",
-  "BPD Sulawesi Tenggara",
-  "BPD Papua",
+  "BPD Sulselbar",
+  "BPD Sultra",
   "Bank Mestika",
   "Universitas Tadulako (BNSP)",
-  "Institut Teknologi Telkom",
-  "Universitas Musamus Merauke",
 ];
 
 const Content = () => {
@@ -59,18 +49,12 @@ const Content = () => {
   const [reelInteract, setReelInteract] = useState(false);
   const [reelInView, setReelInView] = useState(true);
 
-  const [tickerHeld, setTickerHeld] = useState(false);
-  const [tickerInteract, setTickerInteract] = useState(false);
-  const [tickerInView, setTickerInView] = useState(true);
-
   const reelRef = useRef(null);
-  const tickerRef = useRef(null);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       setReelHeld(true);
-      setTickerHeld(true);
     }
   }, []);
 
@@ -78,24 +62,18 @@ const Content = () => {
     if (typeof IntersectionObserver === "undefined") return undefined;
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.target === reelRef.current) {
-            setReelInView(entry.isIntersecting);
-          } else if (entry.target === tickerRef.current) {
-            setTickerInView(entry.isIntersecting);
-          }
-        });
+        if (entries[0]) {
+          setReelInView(entries[0].isIntersecting);
+        }
       },
       { threshold: 0.1 },
     );
     if (reelRef.current) io.observe(reelRef.current);
-    if (tickerRef.current) io.observe(tickerRef.current);
     return () => io.disconnect();
   }, []);
 
   const reelRunning =
     slides.length > 1 && reelInView && !reelHeld && !reelInteract;
-  const tickerRunning = tickerInView && !tickerHeld && !tickerInteract;
 
   useEffect(() => {
     if (!reelRunning) return undefined;
@@ -121,7 +99,7 @@ const Content = () => {
             </h1>
             <p className="hero__lead hero-anim" style={{ "--stagger": 1 }}>
               Web developer, data analyst, and technical instructor for banking
-              and public institutions.
+              and public institutions
             </p>
             <div className="hero__actions hero-anim" style={{ "--stagger": 2 }}>
               <a href="#dokumentasi" className="btn btn--primary">
@@ -140,7 +118,7 @@ const Content = () => {
                   className="social-link"
                   aria-label="Instagram profile of Satya Tegar Kusuma"
                 >
-                  <Instagram size={20} strokeWidth={1.75} aria-hidden="true" />
+                  <Instagram size={18} strokeWidth={1.5} aria-hidden="true" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/satya-tegar-kusuma-978b30233/"
@@ -149,7 +127,7 @@ const Content = () => {
                   className="social-link"
                   aria-label="LinkedIn profile of Satya Tegar Kusuma"
                 >
-                  <Linkedin size={20} strokeWidth={1.75} aria-hidden="true" />
+                  <Linkedin size={18} strokeWidth={1.5} aria-hidden="true" />
                 </a>
                 <a
                   href="https://github.com/satyakusuma"
@@ -158,7 +136,7 @@ const Content = () => {
                   className="social-link"
                   aria-label="GitHub profile of Satya Tegar Kusuma"
                 >
-                  <Github size={20} strokeWidth={1.75} aria-hidden="true" />
+                  <Github size={18} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               </div>
 
@@ -189,16 +167,10 @@ const Content = () => {
             <figure
               ref={reelRef}
               data-loop
-              className={`hero-reel spotlight-card tilt-stage hero-anim${
-                reelRunning ? " is-running" : ""
-              }`}
+              className={`hero-reel hero-anim${reelRunning ? " is-running" : ""}`}
               style={{ "--stagger": 2 }}
-              onMouseMove={handleStageTilt}
-              onMouseLeave={(e) => {
-                handleStageLeave(e);
-                setReelInteract(false);
-              }}
               onPointerEnter={() => setReelInteract(true)}
+              onPointerLeave={() => setReelInteract(false)}
               onFocus={() => setReelInteract(true)}
               onBlur={() => setReelInteract(false)}
             >
@@ -272,17 +244,19 @@ const Content = () => {
                   data-loop-toggle
                   onClick={() => setReelHeld((prev) => !prev)}
                   aria-label={
-                    reelHeld ? "Play classroom photo reel" : "Pause classroom photo reel"
+                    reelHeld
+                      ? "Play classroom photo reel"
+                      : "Pause classroom photo reel"
                   }
                 >
                   {reelHeld ? (
                     <>
-                      <Play size={14} strokeWidth={2} aria-hidden="true" />
+                      <Play size={16} strokeWidth={1.5} aria-hidden="true" />
                       <span>Play</span>
                     </>
                   ) : (
                     <>
-                      <Pause size={14} strokeWidth={2} aria-hidden="true" />
+                      <Pause size={16} strokeWidth={1.5} aria-hidden="true" />
                       <span>Pause</span>
                     </>
                   )}
@@ -292,45 +266,19 @@ const Content = () => {
           )}
         </div>
 
-        {/* Kinetic 2025 Institutional Cohorts Ribbon */}
-        <div
-          ref={tickerRef}
-          data-loop
-          className={`partner-ribbon hero-anim${tickerRunning ? " is-running" : ""}`}
-          style={{ "--stagger": 4 }}
-          onPointerEnter={() => setTickerInteract(true)}
-          onPointerLeave={() => setTickerInteract(false)}
-          onFocus={() => setTickerInteract(true)}
-          onBlur={() => setTickerInteract(false)}
-        >
+        <div className="partner-ribbon hero-anim" style={{ "--stagger": 4 }}>
           <div className="partner-ribbon__bar">
             <span className="partner-ribbon__label">2025 cohorts</span>
-            <div className="partner-ribbon__mask">
-              <ul className="partner-ribbon__track" aria-label="2025 training institutions">
-                {INSTITUTIONS_2025.map((inst) => (
-                  <li key={`a-${inst}`} className="partner-ribbon__item">
-                    {inst}
-                  </li>
-                ))}
-                {INSTITUTIONS_2025.map((inst) => (
-                  <li
-                    key={`b-${inst}`}
-                    className="partner-ribbon__item"
-                    aria-hidden="true"
-                  >
-                    {inst}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <button
-              type="button"
-              className="partner-ribbon__toggle"
-              data-loop-toggle
-              onClick={() => setTickerHeld((prev) => !prev)}
+            <ul
+              className="partner-ribbon__list"
+              aria-label="2025 training institutions"
             >
-              {tickerHeld ? "Play" : "Pause"}
-            </button>
+              {INSTITUTIONS_2025.map((inst) => (
+                <li key={inst} className="partner-ribbon__item">
+                  {inst}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

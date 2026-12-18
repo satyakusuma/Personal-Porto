@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 
 /**
- * Observes all elements with [data-reveal] (including dynamically mounted ones)
- * and marks them visible once they enter the viewport.
+ * Observes all elements with [data-reveal] and marks them visible once they
+ * enter the viewport. Content remains visible by default if scripting is
+ * disabled or prefers-reduced-motion is enabled.
  */
 export function useScrollReveal() {
   useEffect(() => {
@@ -65,38 +66,4 @@ export function useScrollReveal() {
       mo?.disconnect();
     };
   }, []);
-}
-
-/**
- * Updates --mx and --my CSS custom properties on interactive cards for a
- * cursor-following specular highlight.
- */
-export function handleSpotlightMove(event) {
-  const el = event.currentTarget;
-  const rect = el.getBoundingClientRect();
-  el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-  el.style.setProperty("--my", `${event.clientY - rect.top}px`);
-}
-
-/**
- * Updates --mx, --my, --rx, and --ry for subtle 3D stage perspective tilt.
- */
-export function handleStageTilt(event) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const el = event.currentTarget;
-  const rect = el.getBoundingClientRect();
-  const x = event.clientX - rect.left;
-  const y = event.clientY - rect.top;
-  const px = x / rect.width - 0.5;
-  const py = y / rect.height - 0.5;
-  el.style.setProperty("--mx", `${x}px`);
-  el.style.setProperty("--my", `${y}px`);
-  el.style.setProperty("--rx", `${(-py * 3.2).toFixed(2)}deg`);
-  el.style.setProperty("--ry", `${(px * 3.6).toFixed(2)}deg`);
-}
-
-export function handleStageLeave(event) {
-  const el = event.currentTarget;
-  el.style.setProperty("--rx", "0deg");
-  el.style.setProperty("--ry", "0deg");
 }

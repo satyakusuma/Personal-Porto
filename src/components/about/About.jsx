@@ -1,7 +1,6 @@
 import SatyaImg from "../../assets/Sungai.jpg";
 import { DOCUMENTATION_SUMMARY } from "../../data/classDocumentations";
 import AnimatedNumber from "../ui/AnimatedNumber";
-import { handleSpotlightMove } from "../../hooks/useScrollReveal";
 
 const About = () => {
   return (
@@ -17,16 +16,12 @@ const About = () => {
           </h2>
           <p className="section-head__lead">
             Bridging production software engineering, applied data analysis, and
-            hands-on institutional training across Indonesia.
+            hands-on institutional training across Indonesia
           </p>
         </div>
 
         <div className="about-split">
-          <figure
-            className="about-portrait spotlight-card"
-            data-reveal="left"
-            onMouseMove={handleSpotlightMove}
-          >
+          <figure className="about-portrait" data-reveal style={{ "--stagger": 0 }}>
             <div className="about-portrait__frame">
               <img
                 src={SatyaImg}
@@ -41,11 +36,11 @@ const About = () => {
             </figcaption>
           </figure>
 
-          <div className="about-body" data-reveal="right">
+          <div className="about-body" data-reveal style={{ "--stagger": 1 }}>
             <p className="about-body__lead">
-              I am a Web Developer and Data Enthusiast focused on building
-              reliable digital systems and guiding engineering teams through
-              practical technical curricula.
+              Web Developer and Data Enthusiast focused on building reliable
+              digital systems and guiding engineering teams through practical
+              technical curricula.
             </p>
             <p className="about-body__text">
               Known for disciplined execution, responsibility, and fast delivery
