@@ -2,6 +2,11 @@ import { useState } from "react";
 import SIMSImg from "../../assets/SIMS 2.png";
 import PORTOImg from "../../assets/porto.png";
 import PROJECTImg from "../../assets/project.png";
+import {
+  handleSpotlightMove,
+  handleStageLeave,
+  handleStageTilt,
+} from "../../hooks/useScrollReveal";
 
 const PROJECTS = [
   {
@@ -16,7 +21,7 @@ const PROJECTS = [
       { label: "JavaScript", logo: "/logos/javascript.svg" },
       { label: "REST API" },
     ],
-    text: "Web application for selling digital products and bill payments, built with React.js and Redux state management",
+    text: "A web application for selling digital products and bill payments, built with React.js and Redux state management.",
     highlights: [
       "Real-time balance display with visibility toggle and top-up flows",
       "Multi-service digital payment grid covering PLN, PDAM, Pulsa, and vouchers",
@@ -39,7 +44,7 @@ const PROJECTS = [
       { label: "RESTful API" },
       { label: "Admin Analytics" },
     ],
-    text: "Library web platform integrated with Power BI analytics, visitor reporting, and RESTful API services",
+    text: "A full-featured library web platform integrated with Power BI analytics, visitor reporting, and RESTful API services.",
     highlights: [
       "Embedded Power BI visitor charts across daily, monthly, and annual windows",
       "Date-range filtering, purpose-of-visit breakdowns, and service rating KPIs",
@@ -55,18 +60,18 @@ const PROJECTS = [
     num: "03",
     title: "Portfolio Website",
     role: "Personal web archive & institutional training publication",
-    stack: "React, Vite, Dark Design System",
+    stack: "React, Vite, OKLCH Dark Design System",
     tags: [
       { label: "React 18", logo: "/logos/react.svg" },
       { label: "Vite", logo: "/logos/vite.svg" },
       { label: "JavaScript", logo: "/logos/javascript.svg" },
       { label: "Design Tokens" },
     ],
-    text: "Personal portfolio showcasing software engineering projects, technical capabilities, and 32 institutional training batches",
+    text: "A personal portfolio showcasing software engineering projects, technical capabilities, and 32 real institutional training batches.",
     highlights: [
       "Interactive 2025 class documentation gallery indexing 74 field photographs",
       "Keyboard-accessible lightbox modal with focus trap and thumbnail filmstrip",
-      "Cloudflare Workers Static Assets deployment with GitHub Actions CI/CD",
+      "Dark obsidian OKLCH design system with zero third-party UI framework bloat",
     ],
     img: PORTOImg,
     width: 1343,
@@ -101,8 +106,8 @@ const Project = () => {
             Selected software work
           </h2>
           <p className="section-head__lead">
-            Select any project to inspect its interface capture, engineering
-            deliverables, and technology stack
+            Select any project below to inspect its interface capture, core
+            engineering deliverables, and technology stack.
           </p>
         </div>
 
@@ -111,7 +116,7 @@ const Project = () => {
             className="project-list"
             role="tablist"
             aria-label="Select a software project to preview"
-            data-reveal
+            data-reveal="left"
           >
             {PROJECTS.map((item, idx) => {
               const isSelected = idx === selectedIndex;
@@ -123,9 +128,10 @@ const Project = () => {
                   aria-selected={isSelected}
                   aria-controls={`panel-${item.id}`}
                   id={`tab-${item.id}`}
-                  className="project-row"
+                  className="project-row spotlight-card"
                   onClick={() => setSelectedIndex(idx)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
+                  onMouseMove={handleSpotlightMove}
                 >
                   <span className="project-row__head">
                     <span className="project-row__title">{item.title}</span>
@@ -142,10 +148,12 @@ const Project = () => {
 
           <div
             key={activeProject.id}
-            className="project-preview"
+            className="project-preview spotlight-card tilt-stage"
             role="tabpanel"
             id={`panel-${activeProject.id}`}
             aria-labelledby={`tab-${activeProject.id}`}
+            onMouseMove={handleStageTilt}
+            onMouseLeave={handleStageLeave}
           >
             <div className="project-preview__top">
               <h3 className="project-preview__name">{activeProject.title}</h3>

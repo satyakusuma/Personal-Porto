@@ -9,36 +9,39 @@
   --space-xl: 40px;
   --space-2xl: 64px;
   --space-3xl: 96px;
-  --space-4xl: 128px;
+  --space-4xl: 144px;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
-  --text-lg: 1.125rem;
+  --text-lg: 1.1875rem;
   --text-xl: 1.5rem;
-  --text-2xl: 1.875rem;
-  --text-3xl: 2.25rem;
-  --text-display-s: clamp(2.125rem, 3.6vw + 0.5rem, 3.25rem);
-  --text-display: clamp(2.5rem, 4.5vw + 1rem, 4.5rem);
-  --text-section: clamp(1.875rem, 2.4vw + 0.85rem, 2.75rem);
-  --text-title: clamp(1.125rem, 0.5vw + 0.9rem, 1.375rem);
-  --text-lead: clamp(1.0625rem, 0.3vw + 0.95rem, 1.25rem);
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.5rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.6rem);
+  --text-display: clamp(2.85rem, 5vw + 1rem, 5rem);
+  --text-section: clamp(2.1rem, 2.8vw + 1rem, 3.35rem);
+  --text-title: clamp(1.2rem, 0.7vw + 0.9rem, 1.5rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fluid: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 150ms;
-  --dur-short: 200ms;
-  --dur-long: 400ms;
+  --dur-short: 260ms;
+  --dur-long: 480ms;
 
-  --color-error: oklch(68% 0.17 25);
-  --color-success: oklch(76% 0.14 156);
+  --color-error: oklch(68% 0.19 25);
+  --color-success: oklch(77% 0.165 156);
 
   --container: 1400px;
-  --gutter: 32px;
-  --gap-columns: 24px;
-  --section-gap-s: 80px;
-  --section-gap: 104px;
-  --section-gap-l: 128px;
-  --nav-height: 64px;
+  --gutter: 56px;
+  --gap-columns: 28px;
+  --section-gap-s: 96px;
+  --section-gap: 120px;
+  --section-gap-l: 148px;
+  --nav-height: 76px;
 
   --z-base: 1;
   --z-raised: 10;
@@ -49,47 +52,50 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  /* Ink-tinted dark ramp (low-saturation slate-obsidian) */
-  --color-paper: #0b0d14;
-  --color-paper-2: #0f121b;
-  --color-paper-3: #151924;
-  --color-sheet: #11141c;
-  --color-sheet-2: #1a1e28;
-  --color-sheet-hover: #1e2330;
+  /* Rich layered obsidian-graphite surfaces (OKLCH) */
+  --color-paper: oklch(12% 0.014 255);
+  --color-paper-2: oklch(15% 0.016 255);
+  --color-paper-3: oklch(18.5% 0.018 255);
+  --color-sheet: oklch(16.5% 0.017 255);
+  --color-sheet-2: oklch(20% 0.020 255);
+  --color-sheet-hover: oklch(22% 0.022 255);
 
-  --color-ink: #eef0f5;
-  --color-ink-2: #a3a9b8;
-  --color-muted: #7a8296;
-  --color-rule: rgba(238, 240, 245, 0.08);
-  --color-rule-2: rgba(238, 240, 245, 0.14);
-  --color-highlight: rgba(238, 240, 245, 0.10);
+  --color-ink: oklch(96.5% 0.006 245);
+  --color-ink-2: oklch(82% 0.012 248);
+  --color-muted: oklch(65% 0.015 248);
+  --color-rule: oklch(25% 0.018 252);
+  --color-rule-2: oklch(35% 0.022 252);
 
-  /* Restrained emerald accent (used on primary CTA, active state, key figures) */
-  --color-accent: #4cc38a;
-  --color-accent-2: #5ed099;
-  --color-accent-ink: #0b0d14;
-  --color-accent-soft: rgba(76, 195, 138, 0.12);
-  --color-accent-border: rgba(76, 195, 138, 0.36);
-  --color-focus: #5ed099;
+  /* Crisp Mint-Emerald Primary + Warm Amber-Gold Secondary Signal */
+  --color-accent: oklch(77% 0.165 156);
+  --color-accent-2: oklch(83% 0.17 156);
+  --color-accent-ink: oklch(12% 0.018 255);
+  --color-accent-soft: oklch(77% 0.165 156 / 0.12);
+  --color-accent-border: oklch(77% 0.165 156 / 0.44);
+  --color-signal-2: oklch(80% 0.12 82);
+  --color-focus: oklch(84% 0.17 156);
 
-  --color-scrim: rgba(7, 8, 13, 0.88);
-  --color-overlay-dark: rgba(11, 13, 20, 0.84);
-  --color-overlay-clear: rgba(11, 13, 20, 0);
-  --color-nav-bg: rgba(11, 13, 20, 0.92);
-  --color-nav-scrolled: rgba(11, 13, 20, 0.97);
+  --color-sheen: oklch(97% 0.008 245 / 0.09);
+  --color-spotlight: oklch(77% 0.165 156 / 0.13);
+  --color-scrim: oklch(8% 0.014 255 / 0.90);
+  --color-overlay-dark: oklch(10% 0.015 255 / 0.82);
+  --color-overlay-clear: oklch(10% 0.015 255 / 0);
+  --color-nav-bg: oklch(12% 0.014 255 / 0.92);
+  --color-nav-capsule: oklch(16% 0.018 255 / 0.96);
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Nested radius system: panel 16, card 12, control 8, inner thumb 4 */
-  --radius-stage: 16px;
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --radius-thumb: 4px;
+  /* Modern organic geometry instead of stiff sharp boxes */
+  --radius-stage: 20px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
   --rule-hair: 1px;
   --rule-bar: 2px;
-  --tracking-display: -0.02em;
-  --tracking-hero: -0.03em;
-  --display-weight: 500;
+  --shadow-card: 0 10px 20px oklch(6% 0.014 255 / 0.35);
+  --tracking-display: -0.03em;
+  --tracking-hero: -0.04em;
+  --display-weight: 700;
 }

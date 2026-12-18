@@ -91,18 +91,19 @@ const Contact = () => {
             Contact and inquiries
           </h2>
           <p className="section-head__lead">
-            Reach out directly by email, phone, or the inquiry sheet below for
-            software builds, data projects, or institutional training batches
+            Have a software build, data project, or institutional training batch
+            in mind? Reach out directly by email, phone, or the inquiry sheet
+            below.
           </p>
         </div>
 
         <div className="contact-grid">
           <div className="contact-channels">
-            <dl className="channel-list" data-reveal>
+            <dl className="channel-list" data-reveal="left">
               <div className="channel-card">
                 <div className="channel-card__meta">
                   <dt>
-                    <Phone size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <Phone size={15} strokeWidth={1.75} aria-hidden="true" />
                     <span>Phone &amp; WhatsApp</span>
                   </dt>
                   <dd className="channel-list__mono">
@@ -117,12 +118,12 @@ const Contact = () => {
                 >
                   {copiedField === "phone" ? (
                     <>
-                      <Check size={16} strokeWidth={1.5} aria-hidden="true" />
+                      <Check size={14} strokeWidth={2} aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy size={16} strokeWidth={1.5} aria-hidden="true" />
+                      <Copy size={14} strokeWidth={1.75} aria-hidden="true" />
                       <span>Copy</span>
                     </>
                   )}
@@ -132,7 +133,7 @@ const Contact = () => {
               <div className="channel-card">
                 <div className="channel-card__meta">
                   <dt>
-                    <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
                     <span>Email</span>
                   </dt>
                   <dd>
@@ -149,12 +150,12 @@ const Contact = () => {
                 >
                   {copiedField === "email" ? (
                     <>
-                      <Check size={16} strokeWidth={1.5} aria-hidden="true" />
+                      <Check size={14} strokeWidth={2} aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy size={16} strokeWidth={1.5} aria-hidden="true" />
+                      <Copy size={14} strokeWidth={1.75} aria-hidden="true" />
                       <span>Copy</span>
                     </>
                   )}
@@ -164,7 +165,7 @@ const Contact = () => {
               <div className="channel-card">
                 <div className="channel-card__meta">
                   <dt>
-                    <MapPin size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
                     <span>Base</span>
                   </dt>
                   <dd>Purworejo, Central Java</dd>
@@ -184,7 +185,7 @@ const Contact = () => {
 
           <form
             className="contact-form"
-            data-reveal
+            data-reveal="right"
             onSubmit={handleSubmit}
             data-endpoint={isEmailConfigured ? "emailjs" : ""}
             noValidate

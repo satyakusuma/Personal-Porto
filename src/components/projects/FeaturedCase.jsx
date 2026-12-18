@@ -1,4 +1,9 @@
 import BIWiseImg from "../../assets/project.png";
+import {
+  handleSpotlightMove,
+  handleStageLeave,
+  handleStageTilt,
+} from "../../hooks/useScrollReveal";
 
 const FeaturedCase = () => {
   return (
@@ -13,12 +18,18 @@ const FeaturedCase = () => {
           </h2>
           <p className="section-head__lead">
             A library administration interface pairing visitor telemetry with
-            embedded Power BI dashboards and RESTful API reporting
+            embedded Power BI dashboards and RESTful API reporting.
           </p>
         </div>
 
         <div className="case-grid">
-          <figure className="case-visual" data-reveal style={{ "--stagger": 0 }}>
+          <figure
+            className="case-visual spotlight-card tilt-stage"
+            data-reveal="left"
+            style={{ "--stagger": 0 }}
+            onMouseMove={handleStageTilt}
+            onMouseLeave={handleStageLeave}
+          >
             <div className="case-visual__frame">
               <img
                 src={BIWiseImg}
@@ -30,16 +41,21 @@ const FeaturedCase = () => {
             </div>
             <figcaption className="case-visual__caption">
               Admin dashboard showing daily, monthly, and annual visit patterns
-              alongside service rating metrics
+              alongside service rating metrics.
             </figcaption>
           </figure>
 
-          <div className="sheet" data-reveal style={{ "--stagger": 1 }}>
+          <div
+            className="sheet spotlight-card"
+            data-reveal="right"
+            style={{ "--stagger": 1 }}
+            onMouseMove={handleSpotlightMove}
+          >
             <div>
               <h3 className="case-sheet__title">System record</h3>
               <p className="case-sheet__summary">
                 Built to unify visitor logging, library circulation records, and
-                decision-ready Power BI visualizations in one browser workspace
+                decision-ready Power BI visualizations in one browser workspace.
               </p>
             </div>
             <dl className="spec-list">
@@ -53,8 +69,8 @@ const FeaturedCase = () => {
                   <span className="spec-inline-logos" aria-hidden="true">
                     <img
                       src="/logos/javascript.svg"
-                      width="16"
-                      height="16"
+                      width="18"
+                      height="18"
                       loading="lazy"
                       alt=""
                       className="spec-inline-logo"
@@ -69,8 +85,8 @@ const FeaturedCase = () => {
                   <span className="spec-inline-logos" aria-hidden="true">
                     <img
                       src="/logos/powerbi.svg"
-                      width="16"
-                      height="16"
+                      width="18"
+                      height="18"
                       loading="lazy"
                       alt=""
                       className="spec-inline-logo"

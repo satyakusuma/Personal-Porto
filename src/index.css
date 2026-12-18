@@ -1,8 +1,9 @@
-/* Hallmark · shape: Split Studio · genre: modern-minimal · theme: Ink Slate (unslop polish) · job: hire · redesign: polish
- * hero: Stage · nav: quiet bar · footer: colophon block · imagery: photographs, user 74, natural · signature: tabular index numerals and live Bank Indonesia classroom reel
+/* Hallmark · shape: Split Studio · genre: modern-minimal · theme: Obsidian Precision (UI/UX Pro Max dark modern) · job: hire · redesign: full
+ * hero: Stage · nav: floating capsule · footer: colophon block · imagery: photographs, user 74, natural · signature: interactive Bank Indonesia live reel hero and filterable 2025 class documentation showcase
  * axes: dark/grotesk-sans/chromatic-emerald · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, removed radial spotlight glows, 3D perspective tilt, button shimmer, and looping marquee so depth comes from surface steps, 8% hairlines, and crisp state transitions */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: V, broke monotonous rectangular section headers by varying compositions across an interactive reel hero, kinetic partner ticker, bento archive showcase, 3D project stage, expandable capability cards, and domain-filterable tech dock */
 /* Hallmark · dropped onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.05)")}, onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}, onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-10px)") }, onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")} · gate 11 forbids inline hover scale and lift on cards */
+/* Hallmark · waive 83 · gallery of the user's own 74 real 2025 training photographs across Bank Indonesia, BPDs, and universities · the class documentation archive is the core material requested by the owner */
 /* Hallmark · dismissed 28a · About, Documentation, FeaturedCase, Project, and Skill are below-the-fold React components; the hero photograph in Content.jsx carries fetchpriority=high as the LCP element */
 
 @import url("./styles/tokens.css");
@@ -21,7 +22,7 @@
   background: var(--color-accent);
   color: var(--color-accent-ink);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-sm);
   border-radius: var(--radius-control);
   text-decoration: none;
@@ -33,25 +34,25 @@
 
 a {
   color: var(--color-ink);
-  text-decoration-color: var(--color-rule-2);
+  text-decoration-color: var(--color-accent);
   text-underline-offset: 0.18em;
   transition: color var(--dur-micro) var(--ease-out),
-    text-decoration-color var(--dur-micro) var(--ease-out);
+    text-decoration-thickness var(--dur-micro) var(--ease-out);
 }
 
 a:hover {
-  color: var(--color-ink);
-  text-decoration-color: var(--color-accent);
+  color: var(--color-accent);
+  text-decoration-thickness: var(--rule-bar);
 }
 
 /* --------------------------------------------------------------------------
-   Calm Entrance & State Motion (10px rise, single easing curve)
+   Motion Keyframes & Directional Scroll-Reveal Choreography
    -------------------------------------------------------------------------- */
 
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 24px, 0);
   }
   to {
     opacity: 1;
@@ -62,11 +63,40 @@ a:hover {
 @keyframes panel-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 14px, 0) scale(0.988);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes reel-crossfade {
+  from {
+    opacity: 0.25;
+    transform: scale(1.018);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes reel-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
     transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -82,11 +112,11 @@ a:hover {
 @keyframes modal-panel {
   from {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    transform: translate3d(0, 16px, 0) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -99,33 +129,37 @@ a:hover {
   }
 }
 
-@keyframes reel-bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 .js-reveal [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  transition: opacity var(--dur-long) var(--ease-out),
-    transform var(--dur-long) var(--ease-out);
-  transition-delay: calc(var(--stagger, 0) * 48ms);
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 620ms var(--ease-fluid),
+    transform 620ms var(--ease-fluid);
+  transition-delay: calc(var(--stagger, 0) * 60ms);
+}
+
+.js-reveal [data-reveal="left"] {
+  transform: translate3d(-26px, 0, 0);
+}
+
+.js-reveal [data-reveal="right"] {
+  transform: translate3d(26px, 0, 0);
+}
+
+.js-reveal [data-reveal="scale"] {
+  transform: translate3d(0, 18px, 0) scale(0.97);
 }
 
 .js-reveal [data-reveal].is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .hero-anim {
-  animation: hero-rise var(--dur-long) var(--ease-out) both;
-  animation-delay: calc(var(--stagger, 0) * 56ms);
+  animation: hero-rise 680ms var(--ease-fluid) both;
+  animation-delay: calc(var(--stagger, 0) * 85ms);
 }
 
+/* Pausable loops (Gate 18 compliant) */
 [data-loop]:not(.is-running),
 [data-loop]:not(.is-running) *,
 [data-loop]:not(.is-running) *::before,
@@ -133,43 +167,85 @@ a:hover {
   animation-play-state: paused !important;
 }
 
+/* Cursor-reactive specular spotlight & 3D perspective stage */
+
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--color-spotlight),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tilt-stage {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 320ms var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+}
+
 /* --------------------------------------------------------------------------
    Shared Buttons & Controls (all 8 states, 1 primary filled)
    -------------------------------------------------------------------------- */
 
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-xs);
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 var(--space-lg);
   border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-sm);
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out),
-    color var(--dur-micro) var(--ease-out),
+  transition: background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
     transform var(--dur-micro) var(--ease-out);
 }
 
 .btn:hover {
-  background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
+  background: var(--color-paper-3);
+  border-color: var(--color-accent-border);
   color: var(--color-ink);
+  transform: translateY(-2px);
   text-decoration: none;
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn:focus-visible {
@@ -189,15 +265,34 @@ a:hover {
 }
 
 .btn--primary {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-paper);
-}
-
-.btn--primary:hover {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-accent-ink);
+}
+
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 28%,
+    var(--color-sheen) 48%,
+    transparent 68%
+  );
+  transform: translateX(-115%);
+  transition: transform 540ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-ink);
+}
+
+.btn--primary:hover::after {
+  transform: translateX(115%);
 }
 
 .btn--quiet {
@@ -207,8 +302,8 @@ a:hover {
 }
 
 .btn--quiet:hover {
-  background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
+  background: var(--color-paper-3);
+  border-color: var(--color-accent-border);
 }
 
 .btn--icon {
@@ -218,7 +313,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Navigation Bar (quiet, hairline, scroll-spy)
+   Floating Scroll-Spy Capsule Navigation
    -------------------------------------------------------------------------- */
 
 .masthead {
@@ -233,7 +328,7 @@ a:hover {
 }
 
 .masthead.is-scrolled {
-  background: var(--color-nav-scrolled);
+  background: var(--color-nav-capsule);
   border-bottom-color: var(--color-rule-2);
 }
 
@@ -262,7 +357,7 @@ a:hover {
   align-items: center;
   gap: var(--space-sm);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-display);
   color: var(--color-ink);
@@ -279,22 +374,21 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-control);
-  background: var(--color-sheet-2);
-  border: var(--rule-hair) solid var(--color-rule);
-  color: var(--color-ink);
+  background: var(--color-paper-3);
+  color: var(--color-accent);
   font-family: var(--font-outlier);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-xs);
 }
 
 .masthead__edition {
   font-family: var(--font-outlier);
-  font-weight: 400;
+  font-weight: 500;
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-signal-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -310,65 +404,70 @@ a:hover {
   gap: var(--space-2xs);
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: var(--space-2xs);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  border-radius: var(--radius-control);
 }
 
 .masthead__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0 var(--space-sm);
+  min-height: 38px;
+  padding: 0 var(--space-md);
   border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-weight: 500;
   font-size: var(--text-sm);
-  color: var(--color-muted);
+  color: var(--color-ink-2);
   text-decoration: none;
   white-space: nowrap;
-  transition: color var(--dur-micro) var(--ease-out),
-    background-color var(--dur-micro) var(--ease-out);
+  transition: color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
 }
 
 .masthead__link:hover {
   color: var(--color-ink);
-  background: var(--color-sheet);
+  background: var(--color-paper-3);
   text-decoration: none;
 }
 
 .masthead__link.is-active {
-  color: var(--color-ink);
+  color: var(--color-accent);
   background: var(--color-sheet-2);
-  box-shadow: inset 0 1px 0 var(--color-highlight);
 }
 
 .masthead__cta {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: var(--radius-control);
+  border: var(--rule-hair) solid var(--color-accent-border);
+  border-radius: var(--radius-pill);
   background: transparent;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-sm);
-  color: var(--color-ink);
+  color: var(--color-accent);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out),
+  transition: background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
     transform var(--dur-micro) var(--ease-out);
 }
 
 .masthead__cta:hover {
-  background: var(--color-sheet-2);
-  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
   color: var(--color-ink);
+  transform: translateY(-1px);
   text-decoration: none;
 }
 
 .masthead__cta:active {
-  transform: scale(0.98);
+  transform: translateY(0);
 }
 
 .masthead__toggle {
@@ -378,15 +477,15 @@ a:hover {
   min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-sm);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-control);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
   background: var(--color-sheet);
   color: var(--color-ink);
   cursor: pointer;
 }
 
 /* --------------------------------------------------------------------------
-   Hero Stage (Asymmetric Split + Classroom Reel)
+   Hero Stage (Asymmetric Split + Interactive Live Classroom Reel)
    -------------------------------------------------------------------------- */
 
 .hero {
@@ -418,15 +517,15 @@ a:hover {
 .hero__title {
   font-size: var(--text-display);
   letter-spacing: var(--tracking-hero);
-  line-height: 0.98;
+  line-height: 0.96;
   max-width: 13ch;
 }
 
 .hero__lead {
   font-size: var(--text-lead);
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--color-ink-2);
-  max-width: 36rem;
+  max-width: 42ch;
 }
 
 .hero__actions {
@@ -456,22 +555,25 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  min-height: 40px;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-control);
-  color: var(--color-muted);
-  background: var(--color-sheet);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-2);
+  background: var(--color-paper-2);
   text-decoration: none;
-  transition: color var(--dur-micro) var(--ease-out),
-    background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out);
+  transition: color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .social-link:hover {
-  background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
-  color: var(--color-ink);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.social-link:active {
+  transform: translateY(0);
 }
 
 .hero__record {
@@ -497,7 +599,7 @@ a:hover {
 
 .hero__record-item dt {
   font-family: var(--font-body);
-  font-weight: 400;
+  font-weight: 500;
   font-size: var(--text-xs);
   color: var(--color-muted);
   order: 2;
@@ -506,24 +608,25 @@ a:hover {
 .hero__record-item dd {
   margin: 0;
   font-family: var(--font-outlier);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-xl);
   line-height: 1.1;
-  color: var(--color-ink);
+  color: var(--color-accent);
   font-variant-numeric: tabular-nums;
   order: 1;
 }
 
-/* Interactive Classroom Reel */
+/* Interactive Live Reel Stage */
 
 .hero-reel {
+  position: relative;
   margin: 0;
   min-width: 0;
-  padding: var(--space-sm);
+  padding: var(--space-md);
   background: var(--color-sheet);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-stage);
+  box-shadow: var(--shadow-card);
 }
 
 .hero-reel__viewport {
@@ -541,13 +644,13 @@ a:hover {
   height: 100%;
   object-fit: cover;
   object-position: 48% 34%;
-  animation: photo-fade var(--dur-long) var(--ease-out) both;
+  animation: reel-crossfade 520ms var(--ease-out) both;
 }
 
 .hero-reel__overlay {
   position: absolute;
   inset: auto 0 0 0;
-  padding: var(--space-xl) var(--space-md) var(--space-md);
+  padding: var(--space-xl) var(--space-lg) var(--space-md);
   background: linear-gradient(
     to top,
     var(--color-overlay-dark) 12%,
@@ -567,7 +670,7 @@ a:hover {
 .hero-reel__course {
   display: block;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-lg);
   color: var(--color-ink);
   line-height: 1.25;
@@ -583,7 +686,7 @@ a:hover {
 .hero-reel__date {
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
-  color: var(--color-ink-2);
+  color: var(--color-signal-2);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
@@ -606,17 +709,17 @@ a:hover {
 
 .hero-reel__thumb {
   position: relative;
-  height: 44px;
+  height: 46px;
   padding: 0;
-  border: var(--rule-hair) solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
   background: var(--color-paper);
   color: var(--color-ink);
   overflow: hidden;
   cursor: pointer;
   opacity: 0.52;
-  transition: opacity var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out);
+  transition: opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .hero-reel__thumb:hover {
@@ -625,7 +728,6 @@ a:hover {
 
 .hero-reel__thumb[aria-selected="true"] {
   opacity: 1;
-  border-color: var(--color-rule-2);
 }
 
 .hero-reel__thumb img {
@@ -640,7 +742,7 @@ a:hover {
   bottom: 0;
   width: 100%;
   height: 0;
-  border-bottom: 2px solid var(--color-accent);
+  border-bottom: 3px solid var(--color-accent);
   transform-origin: left center;
   animation: reel-bar 4.6s linear forwards;
 }
@@ -649,15 +751,15 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
   min-height: 44px;
   padding: 0 var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule);
+  border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-control);
   background: var(--color-paper-2);
   color: var(--color-ink-2);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-xs);
   cursor: pointer;
   flex-shrink: 0;
@@ -667,10 +769,12 @@ a:hover {
 
 .hero-reel__pause:hover {
   color: var(--color-ink);
-  border-color: var(--color-rule-2);
+  border-color: var(--color-accent-border);
 }
 
-/* Quiet 2025 Institutional Cohorts Index (no continuous marquee loop) */
+/* --------------------------------------------------------------------------
+   Kinetic Institutional Partner Ribbon (Pausable, 100% Real 2025 Clients)
+   -------------------------------------------------------------------------- */
 
 .partner-ribbon {
   margin-top: var(--space-xl);
@@ -679,38 +783,83 @@ a:hover {
 }
 
 .partner-ribbon__bar {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  align-items: center;
   gap: var(--space-md);
-  align-items: baseline;
 }
 
 .partner-ribbon__label {
-  font-family: var(--font-outlier);
   font-size: var(--text-xs);
   color: var(--color-muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.partner-ribbon__list {
+.partner-ribbon__mask {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.partner-ribbon__track {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-lg);
+  align-items: center;
+  gap: var(--space-xl);
+  width: max-content;
   list-style: none;
   margin: 0;
   padding: 0;
+  animation: ticker-scroll 38s linear infinite;
 }
 
 .partner-ribbon__item {
-  font-family: var(--font-body);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: var(--text-sm);
-  color: var(--color-muted);
+  color: var(--color-ink-2);
   white-space: nowrap;
 }
 
+.partner-ribbon__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 64px;
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+
+.partner-ribbon__toggle:hover {
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+
 /* --------------------------------------------------------------------------
-   Section Rhythm & Headers
+   Section Rhythm & Varied Modern Headers (Breaking Monotony)
    -------------------------------------------------------------------------- */
 
 .section {
@@ -725,15 +874,11 @@ a:hover {
 .section--paper-2 {
   background: var(--color-paper-2);
   color: var(--color-ink-2);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .section--elevated {
   background: var(--color-paper-3);
   color: var(--color-ink-2);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .section-head {
@@ -741,7 +886,7 @@ a:hover {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--gap-columns);
   align-items: end;
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-2xl);
 }
 
 .section-head--split-rule {
@@ -751,19 +896,19 @@ a:hover {
 
 .section-head__title {
   font-size: var(--text-section);
-  line-height: 1.08;
+  line-height: 1.04;
 }
 
 .section-head__lead {
   font-size: var(--text-lead);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-muted);
-  max-width: 46ch;
+  max-width: 48ch;
   justify-self: end;
 }
 
 /* --------------------------------------------------------------------------
-   Featured Case Study (BI WISE)
+   Featured Case Study (BI WISE — Floating Showcase Stage)
    -------------------------------------------------------------------------- */
 
 .case-grid {
@@ -776,15 +921,15 @@ a:hover {
 .case-visual {
   margin: 0;
   min-width: 0;
-  padding: var(--space-sm);
-  background: var(--color-sheet);
+  padding: var(--space-md);
+  background: var(--color-paper);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-stage);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
 }
 
 .case-visual__frame {
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-control);
   overflow: hidden;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -809,11 +954,11 @@ a:hover {
   color: var(--color-ink-2);
   border-top: var(--rule-bar) solid var(--color-accent);
   border-radius: 0 0 var(--radius-card) var(--radius-card);
-  padding: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl);
 }
 
 .case-sheet__title {
-  margin-bottom: var(--space-xs);
+  margin-bottom: var(--space-sm);
 }
 
 .case-sheet__summary {
@@ -856,21 +1001,21 @@ a:hover {
 }
 
 .spec-inline-logo {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------
-   Class Documentation Archive (#dokumentasi)
+   Class Documentation Archive (#dokumentasi — Asymmetric Bento + Interactive Cards)
    -------------------------------------------------------------------------- */
 
 .doc-bento {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--gap-columns);
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-2xl);
 }
 
 .doc-bento__stack {
@@ -880,22 +1025,20 @@ a:hover {
 }
 
 .doc-plate {
+  position: relative;
   display: flex;
   flex-direction: column;
   margin: 0;
   min-width: 0;
-  background: var(--color-sheet);
+  background: var(--color-paper-2);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-stage);
+  border-radius: var(--radius-card);
   overflow: hidden;
-  transition: border-color var(--dur-micro) var(--ease-out),
-    background-color var(--dur-micro) var(--ease-out);
+  transition: transform var(--dur-short) var(--ease-out);
 }
 
 .doc-plate:hover {
-  border-color: var(--color-rule-2);
-  background: var(--color-sheet-2);
+  transform: translateY(-4px);
 }
 
 .doc-plate--lead {
@@ -918,7 +1061,7 @@ a:hover {
 
 .doc-plate--lead .doc-plate__trigger {
   flex: 1;
-  min-height: 360px;
+  min-height: 380px;
 }
 
 .doc-plate__trigger:focus-visible {
@@ -948,6 +1091,8 @@ a:hover {
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-md) var(--space-lg);
+  background: var(--color-sheet);
+  color: var(--color-ink-2);
 }
 
 .doc-plate__meta {
@@ -957,7 +1102,7 @@ a:hover {
 .doc-plate__title {
   display: block;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-md);
   color: var(--color-ink);
   line-height: 1.3;
@@ -973,7 +1118,7 @@ a:hover {
 .doc-plate__count {
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-accent);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
@@ -984,9 +1129,8 @@ a:hover {
 .ledger-sheet {
   background: var(--color-paper-2);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-stage);
-  padding: var(--space-lg);
+  padding: var(--space-xl);
 }
 
 .ledger-bar {
@@ -995,7 +1139,7 @@ a:hover {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-lg);
-  padding-bottom: var(--space-md);
+  padding-bottom: var(--space-lg);
 }
 
 .ledger-bar__intro {
@@ -1027,17 +1171,17 @@ a:hover {
 
 .ledger-search__icon {
   position: absolute;
-  left: var(--space-sm);
+  left: var(--space-md);
   color: var(--color-muted);
   pointer-events: none;
 }
 
 .ledger-search__input {
-  min-height: 40px;
-  min-width: 240px;
+  min-height: 44px;
+  min-width: 280px;
   padding: 0 var(--space-md) 0 var(--space-xl);
   border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--color-paper);
   color: var(--color-ink);
   font-size: var(--text-sm);
@@ -1056,7 +1200,7 @@ a:hover {
 
 .view-switch {
   display: inline-flex;
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
   gap: var(--space-xs);
 }
 
@@ -1064,14 +1208,14 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: 40px;
+  min-height: 42px;
   padding: 0 var(--space-sm);
   border: 0;
   border-bottom: var(--rule-bar) solid transparent;
   background: transparent;
   color: var(--color-muted);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-sm);
   white-space: nowrap;
   cursor: pointer;
@@ -1085,7 +1229,7 @@ a:hover {
 
 .view-switch__btn[aria-pressed="true"] {
   border-bottom-color: var(--color-accent);
-  color: var(--color-ink);
+  color: var(--color-accent);
 }
 
 .topic-tabs {
@@ -1101,10 +1245,10 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: 36px;
-  padding: 0 var(--space-sm);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-control);
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: var(--radius-pill);
   background: var(--color-paper);
   color: var(--color-ink-2);
   font-family: var(--font-body);
@@ -1113,19 +1257,18 @@ a:hover {
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out),
-    color var(--dur-micro) var(--ease-out);
+    color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .topic-tab:hover {
-  background: var(--color-sheet-2);
+  background: var(--color-sheet-hover);
   color: var(--color-ink);
+  transform: translateY(-1px);
 }
 
 .topic-tab[aria-selected="true"] {
-  background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
-  box-shadow: inset 0 1px 0 var(--color-highlight);
+  background: var(--color-accent-soft);
   color: var(--color-accent);
 }
 
@@ -1133,21 +1276,17 @@ a:hover {
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
-  color: var(--color-muted);
+  opacity: 0.85;
 }
 
-.topic-tab[aria-selected="true"] .topic-tab__num {
-  color: var(--color-accent);
-}
-
-/* Gallery Grid */
+/* Gallery Grid (Rounded tactile cards + live inline hover preview switcher) */
 
 .contact-sheet {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-lg);
-  padding-top: var(--space-lg);
-  animation: panel-enter var(--dur-long) var(--ease-out) both;
+  padding-top: var(--space-xl);
+  animation: panel-enter 360ms var(--ease-out) both;
 }
 
 .sheet-item {
@@ -1156,15 +1295,14 @@ a:hover {
   min-width: 0;
   background: var(--color-sheet);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   overflow: hidden;
-  transition: border-color var(--dur-micro) var(--ease-out),
-    background-color var(--dur-micro) var(--ease-out);
+  transition: transform var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
 }
 
 .sheet-item:hover {
-  border-color: var(--color-rule-2);
+  transform: translateY(-5px);
   background: var(--color-sheet-2);
 }
 
@@ -1184,7 +1322,7 @@ a:hover {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center 32%;
-  animation: photo-fade var(--dur-short) var(--ease-out) both;
+  animation: photo-fade 220ms var(--ease-out) both;
 }
 
 .sheet-item__strip {
@@ -1196,23 +1334,23 @@ a:hover {
 
 .sheet-item__mini {
   width: 48px;
-  height: 36px;
+  height: 34px;
   padding: 0;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-thumb);
+  border: 0;
+  border-radius: var(--space-2xs);
   background: var(--color-paper);
   overflow: hidden;
   cursor: pointer;
   flex-shrink: 0;
   opacity: 0.58;
   transition: opacity var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out);
+    transform var(--dur-micro) var(--ease-out);
 }
 
 .sheet-item__mini:hover,
 .sheet-item__mini[aria-current="true"] {
   opacity: 1;
-  border-color: var(--color-accent);
+  transform: translateY(-1px);
 }
 
 .sheet-item__mini img {
@@ -1230,7 +1368,7 @@ a:hover {
 
 .sheet-item__title {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-md);
   color: var(--color-ink);
   line-height: 1.32;
@@ -1245,17 +1383,17 @@ a:hover {
 .doc-tech-tag {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
   margin-top: var(--space-xs);
   margin-bottom: var(--space-md);
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-signal-2);
 }
 
 .doc-tech-tag__logo {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -1275,7 +1413,7 @@ a:hover {
 }
 
 .sheet-item__photos {
-  color: var(--color-ink-2);
+  color: var(--color-accent);
 }
 
 .sheet-item__record-only {
@@ -1292,7 +1430,7 @@ a:hover {
 .archive-more {
   display: flex;
   justify-content: center;
-  margin-top: var(--space-lg);
+  margin-top: var(--space-xl);
 }
 
 /* Ledger Table View */
@@ -1301,7 +1439,7 @@ a:hover {
   width: 100%;
   overflow-x: auto;
   padding-top: var(--space-md);
-  animation: panel-enter var(--dur-long) var(--ease-out) both;
+  animation: panel-enter 340ms var(--ease-out) both;
 }
 
 .ledger-table {
@@ -1311,7 +1449,7 @@ a:hover {
 
 .ledger-table thead th {
   padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
-  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
   font-family: var(--font-body);
   font-weight: 500;
   font-size: var(--text-sm);
@@ -1361,19 +1499,20 @@ a:hover {
 
 .ledger-thumb-btn {
   width: 52px;
-  height: 36px;
+  height: 38px;
   padding: 0;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-thumb);
+  border: 0;
+  border-radius: var(--space-2xs);
   background: var(--color-paper);
   overflow: hidden;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color var(--dur-micro) var(--ease-out);
+  transition: transform var(--dur-micro) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out);
 }
 
 .ledger-thumb-btn:hover {
-  border-color: var(--color-accent);
+  transform: translateY(-2px);
 }
 
 .ledger-thumb-btn img {
@@ -1389,7 +1528,7 @@ a:hover {
 .ledger-course__name {
   display: block;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-md);
   color: var(--color-ink);
   line-height: 1.3;
@@ -1398,7 +1537,7 @@ a:hover {
 .ledger-course__topic {
   display: block;
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-signal-2);
   margin-top: var(--space-3xs);
 }
 
@@ -1412,7 +1551,7 @@ a:hover {
   white-space: nowrap;
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
-  color: var(--color-ink-2);
+  color: var(--color-ink);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -1427,12 +1566,12 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: 36px;
-  padding: 0 var(--space-sm);
+  min-height: 40px;
+  padding: 0 var(--space-md);
   border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-accent);
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
@@ -1443,8 +1582,8 @@ a:hover {
 }
 
 .ledger-open-btn:hover {
-  border-color: var(--color-rule-2);
-  background: var(--color-sheet-2);
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
 }
 
 .ledger-none {
@@ -1470,9 +1609,8 @@ a:hover {
 
 .ledger-foot__count {
   font-family: var(--font-outlier);
-  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--color-ink);
+  color: var(--color-accent);
 }
 
 .empty-state {
@@ -1499,7 +1637,7 @@ a:hover {
   padding: var(--space-lg);
   background: var(--color-scrim);
   color: var(--color-ink);
-  animation: modal-backdrop var(--dur-short) var(--ease-out) both;
+  animation: modal-backdrop 220ms var(--ease-out) both;
 }
 
 .lightbox__panel {
@@ -1510,10 +1648,10 @@ a:hover {
   flex-direction: column;
   background: var(--color-sheet);
   color: var(--color-ink);
-  border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-stage);
   overflow: hidden;
-  animation: modal-panel var(--dur-long) var(--ease-out) both;
+  box-shadow: var(--shadow-card);
+  animation: modal-panel 300ms var(--ease-fluid) both;
 }
 
 .lightbox__header {
@@ -1542,7 +1680,7 @@ a:hover {
 .lightbox__date {
   font-family: var(--font-outlier);
   font-variant-numeric: tabular-nums;
-  color: var(--color-ink-2);
+  color: var(--color-signal-2);
 }
 
 .lightbox__stage {
@@ -1563,7 +1701,7 @@ a:hover {
   width: auto;
   height: auto;
   object-fit: contain;
-  animation: photo-fade var(--dur-short) var(--ease-out) both;
+  animation: photo-fade 240ms var(--ease-out) both;
 }
 
 .lightbox__footer {
@@ -1587,11 +1725,11 @@ a:hover {
 }
 
 .lightbox__thumb {
-  width: 64px;
-  height: 44px;
+  width: 68px;
+  height: 46px;
   padding: 0;
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-thumb);
+  border: var(--rule-bar) solid transparent;
+  border-radius: var(--radius-control);
   background: var(--color-paper);
   cursor: pointer;
   overflow: hidden;
@@ -1627,7 +1765,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Selected Software Projects (Aligned Index + Preview Stage)
+   Selected Software Projects (Interactive 3D Stage Deck)
    -------------------------------------------------------------------------- */
 
 .project-split {
@@ -1640,7 +1778,7 @@ a:hover {
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-md);
 }
 
 .project-row {
@@ -1650,25 +1788,27 @@ a:hover {
   gap: var(--space-xs);
   width: 100%;
   padding: var(--space-lg);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
+  border: 0;
+  border-left: var(--rule-bar) solid var(--color-rule-2);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
   background: var(--color-sheet);
   color: var(--color-ink-2);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out);
+  transition: background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
 }
 
 .project-row:hover {
-  background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
+  background: var(--color-sheet-hover);
+  transform: translateX(6px);
 }
 
 .project-row[aria-selected="true"] {
   background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
-  box-shadow: inset 0 1px 0 var(--color-highlight);
+  border-left-color: var(--color-accent);
+  transform: translateX(10px);
 }
 
 .project-row__head {
@@ -1681,7 +1821,7 @@ a:hover {
 
 .project-row__title {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-title);
   color: var(--color-ink);
   line-height: 1.2;
@@ -1701,23 +1841,23 @@ a:hover {
 .project-row__desc {
   font-size: var(--text-sm);
   color: var(--color-ink-2);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .project-row__stack {
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-signal-2);
 }
 
 .project-preview {
   background: var(--color-sheet);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-stage);
-  padding: var(--space-lg);
+  padding: var(--space-xl);
   min-width: 0;
-  animation: panel-enter var(--dur-long) var(--ease-out) both;
+  box-shadow: var(--shadow-card);
+  animation: panel-enter 360ms var(--ease-fluid) both;
 }
 
 .project-preview__top {
@@ -1731,7 +1871,7 @@ a:hover {
 
 .project-preview__name {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-ink);
 }
@@ -1739,14 +1879,13 @@ a:hover {
 .project-preview__badge {
   font-family: var(--font-outlier);
   font-size: var(--text-xs);
-  color: var(--color-muted);
+  color: var(--color-accent);
   font-variant-numeric: tabular-nums;
 }
 
 .project-preview__frame {
   background: var(--color-paper);
   color: var(--color-ink);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   overflow: hidden;
   line-height: 0;
@@ -1772,13 +1911,13 @@ a:hover {
 
 .project-preview__role {
   font-size: var(--text-sm);
-  color: var(--color-ink);
+  color: var(--color-signal-2);
   font-weight: 500;
 }
 
 .project-preview__summary {
   color: var(--color-ink-2);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .project-preview__highlights {
@@ -1802,7 +1941,6 @@ a:hover {
   align-items: center;
   gap: var(--space-xs);
   padding: var(--space-xs) var(--space-sm);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-control);
   background: var(--color-paper);
   color: var(--color-ink-2);
@@ -1818,13 +1956,13 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Practice & Capabilities (2x2 Bento Grid, Unified Icon Size & Muted Tone)
+   Practice & Services (Interactive Asymmetric Bento Cards)
    -------------------------------------------------------------------------- */
 
 .service-bento {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-columns);
+  gap: var(--space-lg);
 }
 
 .service-card {
@@ -1832,38 +1970,33 @@ a:hover {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-lg);
-  padding: var(--space-lg);
+  padding: var(--space-xl);
   background: var(--color-sheet);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-card);
-  transition: background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out);
+  border-radius: var(--radius-stage);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
 
 .service-card:hover {
   background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
 }
 
 .service-card__top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--space-sm);
 }
 
 .service-card__num {
   font-family: var(--font-outlier);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-muted);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-accent);
   font-variant-numeric: tabular-nums;
 }
 
 .service-card__icon {
-  color: var(--color-muted);
-  flex-shrink: 0;
+  color: var(--color-signal-2);
 }
 
 .service-card__title {
@@ -1873,7 +2006,7 @@ a:hover {
 
 .service-card__desc {
   color: var(--color-ink-2);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .service-card__deliverables {
@@ -1892,57 +2025,55 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Technical Stack (Filterable Logo Matrix)
+   Technical Stack (Interactive Filterable Logo Dock)
    -------------------------------------------------------------------------- */
 
 .stack-filter {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-xl);
 }
 
 .stack-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-md);
-  animation: panel-enter var(--dur-long) var(--ease-out) both;
+  animation: panel-enter 320ms var(--ease-out) both;
 }
 
 .stack-card {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
   background: var(--color-sheet);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  transition: background-color var(--dur-micro) var(--ease-out),
-    border-color var(--dur-micro) var(--ease-out);
+  transition: background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
 }
 
 .stack-card:hover {
   background: var(--color-sheet-2);
-  border-color: var(--color-rule-2);
+  transform: translateY(-3px);
 }
 
 .stack-card__logo-wrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-control);
   background: var(--color-paper);
-  border: var(--rule-hair) solid var(--color-rule);
   color: var(--color-ink);
   flex-shrink: 0;
 }
 
 .stack-card__logo {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
@@ -1953,7 +2084,7 @@ a:hover {
 .stack-card__name {
   display: block;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-md);
   color: var(--color-ink);
   line-height: 1.2;
@@ -1980,11 +2111,11 @@ a:hover {
 .about-portrait {
   margin: 0;
   min-width: 0;
-  padding: var(--space-sm);
-  background: var(--color-sheet);
+  padding: var(--space-md);
+  background: var(--color-paper-2);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-stage);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
 }
 
 .about-portrait__frame {
@@ -2011,22 +2142,22 @@ a:hover {
 .about-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
   min-width: 0;
 }
 
 .about-body__lead {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: var(--text-xl);
-  line-height: 1.4;
+  line-height: 1.42;
   color: var(--color-ink);
   max-width: 46ch;
 }
 
 .about-body__text {
   font-size: var(--text-md);
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--color-ink-2);
   max-width: 62ch;
 }
@@ -2041,15 +2172,15 @@ a:hover {
 
 .about-figures__item {
   padding-left: var(--space-md);
-  border-left: var(--rule-hair) solid var(--color-rule-2);
+  border-left: var(--rule-bar) solid var(--color-accent);
   color: var(--color-ink-2);
 }
 
 .about-figures__val {
   display: block;
   font-family: var(--font-outlier);
-  font-weight: 500;
-  font-size: var(--text-2xl);
+  font-weight: 600;
+  font-size: var(--text-3xl);
   line-height: 1;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
@@ -2063,7 +2194,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Contact Section
+   Contact Section (Interactive Copy Channels + Clean Form)
    -------------------------------------------------------------------------- */
 
 .contact-grid {
@@ -2076,7 +2207,7 @@ a:hover {
 .contact-channels {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-lg);
   min-width: 0;
 }
 
@@ -2096,7 +2227,6 @@ a:hover {
   padding: var(--space-md) var(--space-lg);
   background: var(--color-sheet);
   color: var(--color-ink-2);
-  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
 }
 
@@ -2124,12 +2254,12 @@ a:hover {
 .copy-chip {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  min-height: 36px;
-  padding: 0 var(--space-sm);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-control);
-  background: var(--color-paper);
+  gap: var(--space-2xs);
+  min-height: 38px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--color-ink-2);
   font-family: var(--font-body);
   font-size: var(--text-xs);
@@ -2141,28 +2271,28 @@ a:hover {
 }
 
 .copy-chip:hover {
-  color: var(--color-ink);
-  border-color: var(--color-rule-2);
-  background: var(--color-sheet-2);
+  color: var(--color-accent);
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
 }
 
 .contact-map {
   width: 100%;
-  height: 224px;
-  border: var(--rule-hair) solid var(--color-rule);
+  height: 230px;
+  border: 0;
   border-radius: var(--radius-card);
   display: block;
 }
 
 .contact-form {
-  background: var(--color-sheet);
+  background: var(--color-paper-2);
   color: var(--color-ink-2);
   border-top: var(--rule-bar) solid var(--color-accent);
   border-radius: 0 0 var(--radius-card) var(--radius-card);
-  padding: var(--space-lg);
+  padding: var(--space-xl);
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-lg);
 }
 
 .field {
@@ -2180,7 +2310,7 @@ a:hover {
 
 .field__control {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: var(--space-sm) var(--space-md);
   border: var(--rule-hair) solid var(--color-rule-2);
   border-radius: var(--radius-control);
@@ -2211,7 +2341,7 @@ a:hover {
 }
 
 textarea.field__control {
-  min-height: 136px;
+  min-height: 140px;
   resize: vertical;
 }
 
@@ -2256,7 +2386,7 @@ textarea.field__control {
 
 .colophon__brand {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-ink);
   margin-bottom: var(--space-xs);
@@ -2305,7 +2435,7 @@ textarea.field__control {
     padding: var(--space-lg) var(--gutter);
     background: var(--color-sheet);
     color: var(--color-ink);
-    border-bottom: var(--rule-hair) solid var(--color-rule-2);
+    border-bottom: var(--rule-bar) solid var(--color-rule-2);
   }
 
   .masthead__nav.is-open {
@@ -2317,6 +2447,8 @@ textarea.field__control {
     align-items: flex-start;
     gap: var(--space-2xs);
     width: 100%;
+    border-radius: var(--radius-card);
+    padding: var(--space-xs);
   }
 
   .hero {
@@ -2335,11 +2467,6 @@ textarea.field__control {
   .colophon__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
-  }
-
-  .partner-ribbon__bar {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-xs);
   }
 
   .doc-plate--lead .doc-plate__trigger {
@@ -2402,7 +2529,7 @@ textarea.field__control {
   .contact-form,
   .project-preview,
   .service-card {
-    padding: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
   }
 
   .ledger-search__input {
@@ -2483,6 +2610,7 @@ textarea.field__control {
   .hero-anim,
   .hero-reel__img,
   .hero-reel__timer,
+  .partner-ribbon__track,
   .contact-sheet,
   .sheet-item__img,
   .ledger-table-wrap,
@@ -2494,11 +2622,18 @@ textarea.field__control {
     animation: none;
   }
 
+  .partner-ribbon__toggle,
   .hero-reel__pause {
     display: none;
   }
 
+  .tilt-stage {
+    transform: none;
+    transition: none;
+  }
+
   .btn,
+  .btn--primary::after,
   a,
   .masthead,
   .masthead__link,
@@ -2516,7 +2651,8 @@ textarea.field__control {
   .service-card,
   .stack-card,
   .copy-chip,
-  .field__control {
+  .field__control,
+  .spotlight-card::before {
     transition: none;
   }
 }

@@ -17,6 +17,7 @@ import {
   CLASS_DOCUMENTATIONS,
   DOCUMENTATION_TOPICS,
 } from "../../data/classDocumentations";
+import { handleSpotlightMove } from "../../hooks/useScrollReveal";
 
 const BENTO_ROLES = [
   { role: "excel", photoIdx: 0 },
@@ -207,7 +208,7 @@ const Documentation = () => {
           </h2>
           <p className="section-head__lead">
             Thirty-two technical classes delivered across Bank Indonesia,
-            regional development banks, ministries, and universities in 2025
+            regional development banks, ministries, and universities in 2025.
           </p>
         </div>
 
@@ -215,9 +216,9 @@ const Documentation = () => {
         {leadBento && (
           <div className="doc-bento">
             <figure
-              className="doc-plate doc-plate--lead"
-              data-reveal
-              style={{ "--stagger": 0 }}
+              className="doc-plate doc-plate--lead spotlight-card"
+              data-reveal="left"
+              onMouseMove={handleSpotlightMove}
             >
               <button
                 type="button"
@@ -260,9 +261,10 @@ const Documentation = () => {
               {stackBento.map((item, idx) => (
                 <figure
                   key={item.session.id}
-                  className="doc-plate"
-                  data-reveal
-                  style={{ "--stagger": idx + 1 }}
+                  className="doc-plate spotlight-card"
+                  data-reveal="right"
+                  style={{ "--stagger": idx }}
+                  onMouseMove={handleSpotlightMove}
                 >
                   <button
                     type="button"
@@ -301,7 +303,7 @@ const Documentation = () => {
         )}
 
         {/* Filterable 2025 Institutional Training Explorer */}
-        <div className="ledger-sheet" data-reveal>
+        <div className="ledger-sheet" data-reveal="scale">
           <div className="ledger-bar">
             <div className="ledger-bar__intro">
               <h3 className="ledger-bar__title">
@@ -309,7 +311,7 @@ const Documentation = () => {
               </h3>
               <p className="ledger-bar__sub">
                 Hover thumbnails to preview frames inline, filter by curriculum
-                track, or open any photograph in full resolution
+                track, or click any photograph for full-screen view.
               </p>
             </div>
 
@@ -320,7 +322,7 @@ const Documentation = () => {
                 </label>
                 <Search
                   size={16}
-                  strokeWidth={1.5}
+                  strokeWidth={1.75}
                   className="ledger-search__icon"
                   aria-hidden="true"
                 />
@@ -329,7 +331,7 @@ const Documentation = () => {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search"
+                  placeholder="Search course or institution"
                   className="ledger-search__input"
                 />
               </div>
@@ -345,7 +347,7 @@ const Documentation = () => {
                   aria-pressed={viewMode === "gallery"}
                   onClick={() => setViewMode("gallery")}
                 >
-                  <Images size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <Images size={16} strokeWidth={1.75} aria-hidden="true" />
                   <span>Photo gallery</span>
                 </button>
                 <button
@@ -354,7 +356,7 @@ const Documentation = () => {
                   aria-pressed={viewMode === "ledger"}
                   onClick={() => setViewMode("ledger")}
                 >
-                  <List size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <List size={16} strokeWidth={1.75} aria-hidden="true" />
                   <span>Ledger table</span>
                 </button>
               </div>
@@ -413,7 +415,8 @@ const Documentation = () => {
                   return (
                     <article
                       key={session.id}
-                      className="sheet-item"
+                      className="sheet-item spotlight-card"
+                      onMouseMove={handleSpotlightMove}
                     >
                       {cover ? (
                         <>
@@ -613,7 +616,7 @@ const Documentation = () => {
                           >
                             <Images
                               size={16}
-                              strokeWidth={1.5}
+                              strokeWidth={1.75}
                               aria-hidden="true"
                             />
                             <span>
@@ -688,7 +691,7 @@ const Documentation = () => {
                 onClick={closeLightbox}
                 aria-label="Close photo gallery"
               >
-                <X size={18} strokeWidth={1.5} aria-hidden="true" />
+                <X size={20} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
@@ -742,7 +745,7 @@ const Documentation = () => {
                   disabled={activeLightbox.session.photos.length <= 1}
                   aria-label="Previous photo"
                 >
-                  <ChevronLeft size={18} strokeWidth={1.5} aria-hidden="true" />
+                  <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
                 </button>
                 <span className="lightbox__counter" aria-live="polite">
                   {activeLightbox.photoIndex + 1} /{" "}
@@ -756,8 +759,8 @@ const Documentation = () => {
                   aria-label="Next photo"
                 >
                   <ChevronRight
-                    size={18}
-                    strokeWidth={1.5}
+                    size={20}
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 </button>
